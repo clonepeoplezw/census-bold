@@ -163,7 +163,7 @@ function initSplits() {
   if (!els.length) return;
   if (reduced) { els.forEach((el) => el.classList.add('is-split')); return; }
 
-  els.forEach((el) => {
+  const split = (el: HTMLElement) => {
     const mode = el.dataset.split || 'lines';
     const now = el.hasAttribute('data-split-now');
     const delay = parseFloat(el.dataset.splitDelay || '0');
@@ -199,7 +199,12 @@ function initSplits() {
         return tween;
       },
     });
-  });
+  };
+
+  // Every heading is split at load. Splitting lazily was tried and reverted:
+  // unsplit headings stay hidden, which removes them from the accessibility
+  // tree until they are scrolled to.
+  els.forEach(split);
 }
 
 function initParallax() {

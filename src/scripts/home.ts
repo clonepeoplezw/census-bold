@@ -43,8 +43,10 @@ function initIdea() {
   SplitText.create(el, {
     type: 'words', autoSplit: true,
     onSplit(self) {
-      return gsap.fromTo(self.words, { opacity: 0.14 }, {
-        opacity: 1, ease: 'none', stagger: 0.08,
+      // Words start as a readable grey (3.7:1 on black, enough for text this
+      // size) and light up to white, or to purple for the turn of the sentence.
+      return gsap.fromTo(self.words, { color: '#6b6b6b' }, {
+        color: (_i: number, w: Element) => (w.closest('.idea__turn') ? '#9054a8' : '#ffffff'), ease: 'none', stagger: 0.08,
         scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: 0.4 },
       });
     },

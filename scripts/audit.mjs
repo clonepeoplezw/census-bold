@@ -66,6 +66,24 @@ const hiddenCount = () => [...document.querySelectorAll('[data-reveal],[data-cli
   return s.opacity === '0' || s.visibility === 'hidden' || (el.hasAttribute('data-clip') && s.clipPath !== 'none' && !/inset\(0(px)?\)/.test(s.clipPath));
 }).length;
 
+// Wait until reveal animations have finished (max 20 s) before measuring, so
+// text is not judged mid-fade. Content that never appears still fails.
+async function settle(page, max = 20000) {
+  await page.waitForTimeout(1500);
+  const t0 = Date.now();
+  while (Date.now() - t0 < max) {
+    const busy = await page.evaluate(() => {
+      const hidden = [...document.querySelectorAll('[data-reveal],[data-clip],[data-split]')].some((el) => {
+        const s = getComputedStyle(el);
+        return s.opacity !== '1' || s.visibility === 'hidden';
+      });
+      return hidden || document.getAnimations().some((a) => a instanceof CSSTransition && a.playState === 'running');
+    });
+    if (!busy) return;
+    await page.waitForTimeout(400);
+  }
+}
+
 async function form(browser) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const run = async (name, route, fill = true) => {
@@ -158,7 +176,7 @@ async function a11y(browser) {
         await page.waitForTimeout(1500);
         const total = await page.evaluate(() => document.documentElement.scrollHeight);
         for (let y = 0; y < total; y += Math.round(h * 0.8)) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(120); }
-        await page.waitForTimeout(3500);
+        await settle(page);
         await page.addScriptTag({ content: axe });
         const res = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } }));
         runs++;

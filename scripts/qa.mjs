@@ -39,7 +39,26 @@ async function scrollThrough(page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   const vh = page.viewportSize().height;
   for (let y = 0; y < h; y += Math.round(vh * 0.8)) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(140); }
-  await page.waitForTimeout(4000); // let the last reveal transitions finish before measuring (pages run four at a time)
+  await settle(page);
+}
+
+// Wait until reveal animations have finished (max 20 s) before measuring. The
+// test browser renders WebGL in software, so timing varies from run to run; an
+// element that never appears still fails once the time is up.
+async function settle(page, max = 20000) {
+  await page.waitForTimeout(1500);
+  const t0 = Date.now();
+  while (Date.now() - t0 < max) {
+    const busy = await page.evaluate(() => {
+      const hidden = [...document.querySelectorAll('[data-reveal],[data-clip],[data-split]')].some((el) => {
+        const s = getComputedStyle(el);
+        return s.opacity !== '1' || s.visibility === 'hidden' || (el.hasAttribute('data-clip') && s.clipPath !== 'none' && !/inset\(0(px)?( 0(px)?){0,3}\)/.test(s.clipPath));
+      });
+      return hidden || document.getAnimations().some((a) => a instanceof CSSTransition && a.playState === 'running');
+    });
+    if (!busy) return;
+    await page.waitForTimeout(400);
+  }
 }
 
 if (mode === 'audit') {
