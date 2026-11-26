@@ -1,0 +1,232 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import ServiceVisual from '../../components/ServiceVisual.astro';
+import ServiceSignature from '../../components/ServiceSignature.astro';
+import Photo from '../../components/Photo.astro';
+import type { ImageMetadata } from 'astro';
+import strategist from '../../assets/people/strategist.png';
+import editor from '../../assets/people/editor.png';
+import analyst from '../../assets/people/analyst.png';
+import customer from '../../assets/people/customer.png';
+import { services, type Service } from '../../data/services';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service: s } = Astro.props as { service: Service };
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  'digital-marketing': { src: strategist, alt: 'A strategist in a black suit and purple tie explaining ideas beside a wall of pinned cards and notes.' },
+  'creative-studio': { src: editor, alt: 'A motion designer wearing headphones at an editing desk, lit by purple light from a monitor, with a cinema camera behind her.' },
+  'ai-workflows': { src: analyst, alt: 'A woman in a purple sweater working calmly on a laptop at a dark desk with a notebook beside her.' },
+  'growth-systems': { src: customer, alt: 'A cafe owner in a dark apron with a purple shirt handing an order across the counter to a smiling customer.' },
+};
+const photo = photos[s.slug];
+const idx = services.indexOf(s);
+const next = services[(idx + 1) % services.length];
+const url = `${site.url}/services/${s.slug}/`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: [{ '@type': 'Country', name: 'Zimbabwe' }, { '@type': 'Continent', name: 'Africa' }],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: `${s.name} capabilities`, itemListElement: s.capabilities.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, description: c.desc } })) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services/` },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  },
+];
+---
+<Base title={s.seo.title} description={s.seo.description} schema={schema}>
+  <section class="phead shero" data-activate-now>
+    <div class="wrap">
+      <nav class="phead__meta" aria-label="Breadcrumb">
+        <p class="label"><a href="/services/">Services</a> <span aria-hidden="true">/</span> <span class="label--accent" aria-current="page">{s.name}</span></p>
+        <p class="label">{s.num} / 04</p>
+      </nav>
+      <div class="shero__grid">
+        <div>
+          {s.developing && <p class="tag tag--solid shero__tag">Developing capability</p>}
+          <h1 class="display shero__title" data-split="chars" data-split-now data-split-delay="0.3">{s.hero.title.map((l, j) => <>{j > 0 && <br />}{l}</>)}</h1>
+          <p class="lead shero__lead" data-reveal data-delay="0.8">{s.hero.lead}</p>
+          <p data-reveal data-delay="0.9" class="shero__cta"><a class="btn btn--purple" href={`/contact/?service=${encodeURIComponent(s.name)}`} data-track="cta_click" data-track-label={`service_hero_${s.slug}`}>Talk to us about {s.name} <Arrow /></a></p>
+        </div>
+        <div class="shero__visual" data-reveal data-delay="0.5"><ServiceVisual slug={s.slug} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap two">
+      <div class="two__label"><p class="label"><i></i>The challenge</p></div>
+      <div class="two__body">
+        <h2 class="h2" data-split>{s.problem.title}</h2>
+        <div class="two__cols">
+          {s.problem.body.map((p, i) => <p class="body" data-reveal data-delay={String(i * 0.08)}>{p}</p>)}
+        </div>
+        <Photo src={photo.src} alt={photo.alt} ratio="16 / 9" sizes="(min-width: 900px) 70vw, 92vw" class="two__photo" />
+      </div>
+    </div>
+  </section>
+
+  <ServiceSignature slug={s.slug} />
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>Capabilities</p><p class="label">{String(s.capabilities.length).padStart(2, '0')} areas</p></div>
+        <h2 class="h2 shead__title" data-split>What this<br /><span class="dim">includes.</span></h2>
+        {s.developing && <p class="body shead__aside" data-reveal>These are areas we can consult on and implement. Each engagement is scoped individually.</p>}
+      </header>
+      <ul class="caps">
+        {s.capabilities.map((c, i) => (
+          <li class="cap" data-reveal data-delay={String((i % 2) * 0.06)}>
+            <span class="cap__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="cap__t">{c.name}</h3>
+            <p class="cap__d">{c.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>Business outcomes</p><p class="label">What it is for</p></div>
+        <h2 class="h2 shead__title" data-split>What you<br />should expect.</h2>
+        <p class="body shead__aside" data-reveal>These are the outcomes the work is designed to produce. We set specific targets with you once we understand the business.</p>
+      </header>
+      <ul class="outs">
+        {s.outcomes.map((o, i) => (
+          <li class="out" data-reveal data-delay={String(i * 0.06)}>
+            <span class="out__n">0{i + 1}</span>
+            <h3 class="out__t">{o.title}</h3>
+            <p class="out__d">{o.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>Process</p><p class="label">04 stages</p></div>
+        <h2 class="h2 shead__title" data-split>How we<br /><span class="dim">work through it.</span></h2>
+      </header>
+      <ol class="steps">
+        {s.process.map((p, i) => (
+          <li class="stepc" data-reveal data-delay={String(i * 0.08)}>
+            <p class="label label--accent">Stage 0{i + 1}</p>
+            <h3 class="h3d stepc__t">{p.title}</h3>
+            <p class="stepc__d">{p.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap two">
+      <div class="two__label"><p class="label"><i></i>Questions</p></div>
+      <div class="two__body">
+        <h2 class="h2" data-split>Straight answers.</h2>
+        <div class="faq">
+          {s.faqs.map((f) => (
+            <details class="faq__item" data-reveal>
+              <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="nexts" href={`/services/${next.slug}/`}>
+    <div class="wrap nexts__in">
+      <p class="label"><i></i>Next service</p>
+      <p class="display nexts__t">{next.name} <span class="nexts__arrow"><Arrow dir="e" /></span></p>
+    </div>
+  </a>
+
+  <script>
+    document.querySelector('[data-activate-now]')?.classList.add('is-active');
+  </script>
+</Base>
+
+<style>
+  .shero__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .shero__tag { margin-bottom: 1.5rem; }
+  .shero__title { font-size: clamp(3rem, 8.4vw, 8.6rem); }
+  .shero__lead { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .shero__cta { margin-top: 2rem; }
+  .shero__visual { border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface) 0%, var(--ink) 100%); padding: clamp(1.25rem, 3vw, 2.5rem); display: grid; place-items: center; }
+  .shero__visual :global(.sv) { max-width: 32rem; }
+  @media (min-width: 1000px) { .shero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; } }
+
+  .two { display: grid; gap: 1.5rem; }
+  .two__cols { display: grid; gap: 1.2rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .two__cols :global(.body + .body) { margin-top: 0; }
+  .two__body :global(.two__photo) { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  @media (max-width: 700px) { .two__body :global(.two__photo) { aspect-ratio: 4 / 3 !important; } }
+  @media (min-width: 900px) {
+    .two { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
+    .two__label { grid-column: 1 / span 3; padding-top: 0.8rem; }
+    .two__body { grid-column: 4 / -1; }
+    .two__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  }
+
+  .caps { display: grid; border-top: 1px solid var(--line); }
+  .cap { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.4rem 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .cap__n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; color: var(--purple-tint); padding-top: 0.35rem; }
+  .cap__t { font-size: clamp(1.2rem, 1.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  .cap__d { grid-column: 2; color: var(--text-mute); max-width: 46ch; }
+  @media (min-width: 800px) { .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 6rem); } }
+
+  /* Each cell draws its own hairline, so nothing shows before a cell fades in. */
+  .outs { display: grid; gap: 1px; padding: 1px; }
+  .out { box-shadow: 0 0 0 1px var(--line); padding: clamp(1.5rem, 2.6vw, 2.5rem); display: grid; gap: 0.75rem; align-content: start; }
+  .out__n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; color: var(--purple-tint); }
+  .out__t { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1; margin-top: clamp(1rem, 4vw, 4rem); }
+  .out__d { color: var(--text-mute); }
+  @media (min-width: 700px) { .outs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .outs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .steps { display: grid; gap: 2rem; counter-reset: s; }
+  .stepc { padding-top: 1.5rem; border-top: 1px solid var(--line-strong); position: relative; }
+  .stepc::before { content: ''; position: absolute; top: -1px; left: 0; width: 2.5rem; height: 2px; background: var(--purple); }
+  .stepc__t { margin-block: 1rem 0.8rem; font-size: clamp(2rem, 3.2vw, 3.2rem); }
+  .stepc__d { color: var(--text-mute); max-width: 34ch; }
+  @media (min-width: 700px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .faq { margin-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__item summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.4rem; cursor: pointer; list-style: none; font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 500; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary i { position: relative; width: 1rem; height: 1rem; flex: none; }
+  .faq__item summary i::before, .faq__item summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform 0.4s var(--ease-out); }
+  .faq__item summary i::after { transform: rotate(90deg); }
+  .faq__item[open] summary i::after { transform: rotate(0); }
+  .faq__item[open] summary { color: var(--purple-tint); }
+  .faq__item p { color: var(--text-mute); max-width: 62ch; padding-bottom: 1.6rem; }
+
+  .nexts { display: block; border-top: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 6rem); transition: background-color 0.6s; }
+  .nexts:hover { background: var(--purple-deep); }
+  .nexts__t { margin-top: 1rem; display: flex; align-items: center; gap: 0.3em; flex-wrap: wrap; font-size: clamp(3rem, 9vw, 9rem); }
+  .nexts__arrow :global(svg) { width: 0.55em; height: 0.55em; transition: transform 0.6s var(--ease-out); }
+  .nexts:hover .nexts__arrow :global(svg) { transform: translateX(0.25em); }
+</style>

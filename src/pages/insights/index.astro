@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Arrow from '../../components/Arrow.astro';
+import { readingTime, fmtDate } from '../../utils/text';
+import { site } from '../../config/site';
+
+const all = (await getCollection('insights', (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const [lead, ...rest] = all;
+const topics = ['Digital Marketing', 'Marketing Strategy', 'Creative Thinking', 'AI and Marketing', 'Automation', 'Industry Commentary', 'Business Growth', 'Advertising Analysis'];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Blog', name: 'Census Bold Insights', url: `${site.url}/insights/`,
+  publisher: { '@id': `${site.url}/#organization` },
+  blogPost: all.map((a) => ({ '@type': 'BlogPosting', headline: a.data.title, url: `${site.url}/insights/${a.id}/`, datePublished: a.data.date.toISOString() })),
+}];
+---
+<Base title="Insights: Marketing, Creative and Growth Thinking" description="Practical thinking on digital marketing, strategy, creative work, AI and business growth from the Census Bold team." schema={schema}>
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__meta"><p class="label"><i></i>Insights</p><p class="label">{String(all.length).padStart(2, '0')} articles</p></div>
+      <div class="phead__row">
+        <h1 class="display phead__title" data-split="chars" data-split-now data-split-delay="0.3">Think better.<br /><span class="accent">Market better.</span></h1>
+        <p class="lead phead__lead" data-reveal data-delay="0.7">Practical thinking on marketing, creative work and growth. Written to be useful, with no invented statistics.</p>
+      </div>
+    </div>
+  </section>
+
+  {lead && (
+    <section class="section--tight">
+      <div class="wrap">
+        <a class="feat" href={`/insights/${lead.id}/`} data-reveal data-track="article_click" data-track-label={lead.id}>
+          <p class="label feat__meta"><span><span class="tag tag--solid">Latest</span></span><span class="label--accent">{lead.data.category}</span><span>{readingTime(lead.body ?? '')} min read</span><time datetime={lead.data.date.toISOString()}>{fmtDate(lead.data.date)}</time></p>
+          <h2 class="feat__title">{lead.data.title}</h2>
+          <div class="feat__row">
+            <p class="lead">{lead.data.description}</p>
+            <span class="link">Read article <Arrow /></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="ins__grid">
+        {rest.map((a, i) => <li data-reveal data-delay={String((i % 3) * 0.08)}><ArticleCard article={a} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section--tight" style="border-top:1px solid var(--line)">
+    <div class="wrap topics">
+      <div>
+        <h2 class="label"><i></i>What we write about</h2>
+        <p class="body" style="margin-top:1rem" data-reveal>New articles are added as we publish them.</p>
+      </div>
+      <ul class="chips" data-reveal>{topics.map((t) => <li class="chip">{t}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .feat { display: block; padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 4rem); border-block: 1px solid var(--line-strong); transition: background-color 0.6s; }
+  .feat__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; }
+  .feat__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 8vw, 8.5rem); line-height: 0.92; margin-block: clamp(1.5rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem); max-width: 16ch; text-wrap: balance; transition: color 0.4s; }
+  .feat:hover .feat__title { color: var(--purple-tint); }
+  .feat__row { display: grid; gap: 1.5rem; justify-items: start; }
+  @media (min-width: 900px) { .feat__row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  .ins__grid { display: grid; gap: clamp(2.5rem, 3vw, 2.5rem); }
+  @media (min-width: 800px) { .ins__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .topics { display: grid; gap: 2rem; padding-block: clamp(2rem, 4vw, 4rem); }
+  @media (min-width: 900px) { .topics { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; } }
+</style>

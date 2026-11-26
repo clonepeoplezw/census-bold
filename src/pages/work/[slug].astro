@@ -1,0 +1,157 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projects, type Project } from '../../data/work';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project: p } = Astro.props as { project: Project };
+const idx = projects.indexOf(p);
+const next = projects[(idx + 1) % projects.length];
+const url = `${site.url}/work/${p.slug}/`;
+const poster = p.video ? (await getImage({ src: p.cover, width: 1280, format: 'webp' })).src : undefined;
+
+const schema: Record<string, unknown>[] = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${site.url}/work/` },
+    { '@type': 'ListItem', position: 3, name: p.title, item: url },
+  ],
+}];
+if (p.kind === 'studio') {
+  schema.push({
+    '@context': 'https://schema.org', '@type': p.video ? 'VideoObject' : 'CreativeWork', name: p.title, description: p.summary, url,
+    creator: { '@id': `${site.url}/#organization` }, genre: p.category,
+    ...(p.video ? { contentUrl: `${site.url}${p.video.src}`, thumbnailUrl: `${site.url}/og.png`, uploadDate: '2026-08-24', duration: 'PT54S' } : {}),
+  });
+}
+---
+<Base title={`${p.title}: ${p.kindLabel}`} description={p.summary} schema={schema}>
+  <article>
+    <header class="phead">
+      <div class="wrap">
+        <nav class="phead__meta" aria-label="Breadcrumb">
+          <p class="label"><a href="/work/">Work</a> <span aria-hidden="true">/</span> <span class="label--accent" aria-current="page">{p.kindLabel}</span></p>
+          <p class="label">{p.category}</p>
+        </nav>
+        <h1 class="display pj__title" data-split="chars" data-split-now data-split-delay="0.3">{p.title}</h1>
+        <div class="pj__intro">
+          <p class="lead" data-reveal data-delay="0.7">{p.summary}</p>
+          <dl class="pj__facts" data-reveal data-delay="0.8">
+            <div><dt class="label">Type</dt><dd>{p.kindLabel}</dd></div>
+            <div><dt class="label">Category</dt><dd>{p.category}</dd></div>
+            <div><dt class="label">{p.kind === 'concept' ? 'Would involve' : 'Our contribution'}</dt><dd>{p.contribution.join(', ')}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    {p.disclaimer && (
+      <div class="wrap"><p class="pj__note" role="note"><span class="tag tag--solid">Concept study</span><span>{p.disclaimer}</span></p></div>
+    )}
+
+    <div class="wrap pj__hero">
+      {p.video ? (
+        <figure class="pj__video" data-clip>
+          <video controls playsinline preload="none" poster={poster} data-track-video={p.slug}>
+            <source src={p.video.src} type="video/mp4" />
+            <a href={p.video.src}>Download the film (MP4)</a>
+          </video>
+          <figcaption class="label">{p.title} / {p.video.duration} / with sound</figcaption>
+        </figure>
+      ) : (
+        <figure class:list={['pj__cover', p.coverFit === 'contain' && 'pj__cover--contain']} data-clip>
+          <Image src={p.cover} alt={p.coverAlt} widths={[640, 1024, 1600]} sizes="92vw" loading="eager" />
+        </figure>
+      )}
+    </div>
+
+    <section class="section--tight">
+      <div class="wrap pj__sections">
+        {p.sections.map((s, i) => (
+          <div class="pj__sec" data-reveal>
+            <p class="label label--accent">0{i + 1}</p>
+            <h2 class="h3d pj__sec-t">{s.heading}</h2>
+            <p class="body">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {p.gallery.length > 0 && (
+      <section class="section--tight">
+        <div class="wrap">
+          <div class="shead__meta" style="margin-bottom:clamp(1.5rem,3vw,3rem)"><h2 class="label"><i></i>{p.video ? 'Frames' : 'Artwork'}</h2><p class="label">{String(p.gallery.length).padStart(2, '0')}</p></div>
+          <ul class:list={['pj__gallery', `pj__gallery--${p.gallery.length}`]}>
+            {p.gallery.map((g, i) => (
+              <li class:list={['pj__g', g.fit === 'contain' && 'pj__g--contain']} data-clip data-delay={String(i * 0.1)}>
+                <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </article>
+
+  <a class="nexts" href={`/work/${next.slug}/`} data-track="portfolio_click" data-track-label={`next_${next.slug}`}>
+    <div class="wrap">
+      <p class="label"><i></i>Next: {next.kindLabel}</p>
+      <p class="display nexts__t">{next.title} <span class="nexts__arrow"><Arrow dir="e" /></span></p>
+    </div>
+  </a>
+
+  <script>
+    // portfolio video engagement
+    document.querySelectorAll<HTMLVideoElement>('video[data-track-video]').forEach((v) => {
+      v.addEventListener('play', () => window.cbTrack?.('portfolio_video_play', { project: v.dataset.trackVideo }), { once: true });
+      v.addEventListener('ended', () => window.cbTrack?.('portfolio_video_complete', { project: v.dataset.trackVideo }));
+    });
+  </script>
+</Base>
+
+<style>
+  .pj__title { font-size: clamp(3rem, 9.5vw, 10rem); max-width: 14ch; }
+  .pj__intro { display: grid; gap: 2rem; margin-top: clamp(2rem, 4vw, 4rem); }
+  .pj__facts { display: grid; gap: 1.1rem; }
+  .pj__facts div { display: grid; gap: 0.25rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+  .pj__facts dd { color: var(--text); }
+  @media (min-width: 900px) { .pj__intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(3rem, 8vw, 9rem); } }
+
+  .pj__note { display: grid; gap: 0.9rem; justify-items: start; padding: 1.25rem; border: 1px solid var(--purple); background: rgba(144, 84, 168, 0.1); color: var(--text-mute); font-size: var(--fs-small); margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 60rem; }
+  @media (min-width: 700px) { .pj__note { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; } }
+
+  .pj__video video { width: 100%; aspect-ratio: 16 / 9; background: #fff; display: block; }
+  .pj__video figcaption { margin-top: 0.9rem; }
+  .pj__cover { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); }
+  .pj__cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pj__cover--contain { background: #0b0b0b; aspect-ratio: auto; height: min(84vh, 60rem); }
+  .pj__cover--contain :global(img) { object-fit: contain; padding: clamp(1rem, 3vw, 3rem); }
+
+  .pj__sections { display: grid; gap: clamp(2.5rem, 4vw, 4rem); padding-block: clamp(2rem, 5vw, 5rem); }
+  .pj__sec { padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+  .pj__sec-t { margin-block: 1rem 1.1rem; }
+  @media (min-width: 900px) { .pj__sections { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); } }
+
+  .pj__gallery { display: grid; gap: clamp(1rem, 2vw, 2rem); }
+  .pj__g { overflow: hidden; background: var(--surface); aspect-ratio: 16 / 9; }
+  .pj__g :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pj__g--contain { aspect-ratio: 4 / 5; background: #0b0b0b; }
+  .pj__g--contain :global(img) { object-fit: contain; padding: clamp(1rem, 3vw, 2.5rem); }
+  @media (min-width: 900px) {
+    .pj__gallery--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pj__gallery--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pj__gallery--3 .pj__g:first-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+  }
+
+  .nexts { display: block; border-top: 1px solid var(--line); margin-top: var(--section); padding-block: clamp(3rem, 7vw, 6rem); transition: background-color 0.6s; }
+  .nexts:hover { background: var(--purple-deep); }
+  .nexts__t { margin-top: 1rem; font-size: clamp(2.6rem, 8vw, 8rem); }
+  .nexts__arrow { display: inline-block; vertical-align: middle; }
+  .nexts__arrow :global(svg) { width: 0.55em; height: 0.55em; transition: transform 0.6s var(--ease-out); }
+  .nexts:hover .nexts__arrow :global(svg) { transform: translateX(0.25em); }
+</style>

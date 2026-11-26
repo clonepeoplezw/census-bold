@@ -1,0 +1,313 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '../config/site';
+import Photo from '../components/Photo.astro';
+import host from '../assets/people/host.png';
+
+const serviceOptions = ['Digital Marketing', 'Social Media Management', 'Digital Advertising', 'Motion Graphics', 'Animation', 'Video Production', 'Creative Campaigns', 'AI Workflows and Automation', 'Growth Systems', 'Other'];
+const budgetOptions = ['Under $1,000 per month', '$1,000 to $3,000 per month', '$3,000 to $10,000 per month', 'One-off project', 'Not sure yet'];
+const methods = ['Email', 'Phone call', 'WhatsApp'];
+const next = [
+  { t: 'We read it', d: 'Your enquiry goes to the team, and we look at your business before we reply.' },
+  { t: 'We talk', d: 'We arrange a conversation about your goals, your audience and what is getting in the way.' },
+  { t: 'We suggest a first step', d: 'You get a clear recommendation for where to start. If we are not the right fit, we will say so.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Census Bold', url: `${site.url}/contact/`,
+  mainEntity: { '@id': `${site.url}/#organization` },
+}];
+---
+<Base title="Contact: Start a Conversation" description="Talk to Census Bold about digital marketing, creative production, AI workflows or growth systems. Send an enquiry, email us or message us on WhatsApp. Harare, Zimbabwe." schema={schema} bare>
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__meta"><p class="label"><i></i>Contact</p><p class="label">{site.locality}, {site.country} / working with clients remotely</p></div>
+      <div class="phead__row">
+        <h1 class="display phead__title" data-split="chars" data-split-now data-split-delay="0.3">Let's talk<br /><span class="accent">about what's next.</span></h1>
+        <p class="lead phead__lead" data-reveal data-delay="0.7">Tell us about your business and what you want to achieve. We will reply to arrange a conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap contact__grid">
+      <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-contact-form>
+        <p class="form__note label">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required</p>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="name">Full name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err" />
+            <p class="field__err" id="name-err" data-err="name"></p>
+          </div>
+          <div class="field">
+            <label for="company">Company name</label>
+            <input id="company" name="company" type="text" autocomplete="organization" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="email">Work email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err" />
+            <p class="field__err" id="email-err" data-err="email"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phone-err" />
+            <p class="field__err" id="phone-err" data-err="phone"></p>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="projectType">Service of interest</label>
+            <div class="select">
+              <select id="projectType" name="projectType">
+                <option value="">Select a service</option>
+                {serviceOptions.map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="budget">Project budget <span class="field__opt">optional</span></label>
+            <div class="select">
+              <select id="budget" name="budget">
+                <option value="">Select a range</option>
+                {budgetOptions.map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Project description <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required aria-describedby="message-err message-hint"></textarea>
+          <p class="field__hint" id="message-hint">What are you trying to achieve, and what is getting in the way?</p>
+          <p class="field__err" id="message-err" data-err="message"></p>
+        </div>
+
+        <fieldset class="field radios">
+          <legend>Preferred contact method</legend>
+          <div class="radios__row">
+            {methods.map((m, i) => (
+              <label class="radio"><input type="radio" name="contactMethod" value={m} checked={i === 0} /><span>{m}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- honeypot: hidden from people, filled by bots -->
+        <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <div class="form__end">
+          <button class="btn btn--purple" type="submit" data-submit><span data-submit-label>Send enquiry</span> <Arrow /></button>
+          <p class="form__privacy">We use these details only to respond to your enquiry. <a class="prose-link" href="/privacy/">Privacy</a></p>
+        </div>
+        <div class="form__status" role="status" aria-live="polite" data-status tabindex="-1"></div>
+        <noscript><p class="form__status is-err" style="display:block">This form needs JavaScript. Please email <a class="prose-link" href={`mailto:${site.email}`}>{site.email}</a> or message us on WhatsApp instead.</p></noscript>
+      </form>
+
+      <aside class="direct" aria-label="Direct contact details">
+        <Photo src={host} alt="A smiling man in a black suit and purple tie, seated in a dark studio." ratio="16 / 10" focus="center 22%" sizes="(min-width: 1000px) 30vw, 92vw" class="direct__photo" />
+        <p class="label"><i></i>Direct</p>
+        <ul class="direct__list">
+          <li>
+            <span class="label">Email</span>
+            <a class="direct__big" href={`mailto:${site.email}`} data-track="email_click" data-track-label="contact_page">{site.email}</a>
+          </li>
+          <li>
+            <span class="label">WhatsApp</span>
+            <a class="direct__big" href={site.whatsapp.href} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="contact_page">{site.whatsapp.display}</a>
+          </li>
+          <li>
+            <span class="label">Phone</span>
+            <a class="direct__big" href={site.phone.href} data-track="phone_click" data-track-label="contact_page">{site.phone.display}</a>
+          </li>
+          {site.bookingUrl && (
+            <li>
+              <span class="label">Book a call</span>
+              <a class="direct__big" href={site.bookingUrl} target="_blank" rel="noopener" data-track="cta_click" data-track-label="booking">Choose a time</a>
+            </li>
+          )}
+          <li>
+            <span class="label">Location</span>
+            <span class="direct__big">{site.locality}, {site.country}</span>
+          </li>
+          {site.socials.length > 0 && (
+            <li>
+              <span class="label">Social</span>
+              <span class="direct__socials">{site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}</span>
+            </li>
+          )}
+        </ul>
+        <a class="btn btn--ghost direct__wa" href={site.whatsapp.href} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="contact_page_button">Message us on WhatsApp <Arrow /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section next" aria-labelledby="next-title">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>What happens next</p><p class="label">03 steps</p></div>
+        <h2 class="h2 shead__title" id="next-title" data-split>No pitch deck.<br /><span class="dim">Just a conversation.</span></h2>
+      </header>
+      <ol class="next__list">
+        {next.map((n, i) => (
+          <li class="next__item" data-reveal data-delay={String(i * 0.08)}>
+            <span class="next__n" aria-hidden="true">{i + 1}</span>
+            <h3 class="h3d">{n.t}</h3>
+            <p>{n.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <script>
+    import { track } from '../scripts/track';
+
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    if (form) {
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      const btnLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+      const EMAIL = 'hello@censusbold.co.zw';
+
+      // preselect service from ?service=
+      const want = new URLSearchParams(location.search).get('service');
+      const sel = form.querySelector<HTMLSelectElement>('#projectType')!;
+      if (want) for (const o of sel.options) if (o.text.toLowerCase() === want.toLowerCase() || o.text.toLowerCase().startsWith(want.toLowerCase())) sel.value = o.value || o.text;
+
+      const setErr = (name: string, msg: string) => {
+        const el = form.querySelector<HTMLElement>(`[data-err="${name}"]`);
+        const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+        if (el) el.textContent = msg;
+        if (input) { if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+      };
+      const say = (msg: string, state: 'ok' | 'err' | '') => {
+        status.textContent = msg;
+        status.className = 'form__status' + (state ? ` is-${state}` : '');
+      };
+
+      const validate = (d: Record<string, string>) => {
+        const errs: Record<string, string> = {};
+        if ((d.name || '').trim().length < 2) errs.name = 'Please enter your name.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.email || '').trim())) errs.email = 'Please enter a valid email address.';
+        if (d.phone && !/^[+()\d][\d\s()+-]{5,}$/.test(d.phone.trim())) errs.phone = 'Please enter a valid phone number, or leave this empty.';
+        if ((d.contactMethod === 'Phone call' || d.contactMethod === 'WhatsApp') && !(d.phone || '').trim()) errs.phone = `Please add a phone number so we can reach you by ${d.contactMethod === 'WhatsApp' ? 'WhatsApp' : 'phone'}.`;
+        if ((d.message || '').trim().length < 20) errs.message = 'Please write at least 20 characters about your project.';
+        return errs;
+      };
+
+      form.addEventListener('input', (e) => {
+        const n = (e.target as HTMLInputElement).name;
+        if (n) setErr(n, '');
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+        if (data.website) return; // honeypot
+
+        ['name', 'email', 'phone', 'message'].forEach((n) => setErr(n, ''));
+        const errs = validate(data);
+        const names = Object.keys(errs);
+        if (names.length) {
+          names.forEach((n) => setErr(n, errs[n]));
+          say('Please check the highlighted fields.', 'err');
+          form.querySelector<HTMLElement>(`[name="${names[0]}"]`)?.focus();
+          return;
+        }
+
+        btn.disabled = true;
+        btnLabel.textContent = 'Sending';
+        say('', '');
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+          // Success is only ever shown when the server explicitly confirms it.
+          const json = await res.json().catch(() => null) as { ok?: boolean; error?: string; fields?: Record<string, string> } | null;
+          if (res.ok && json?.ok === true) {
+            form.reset();
+            say('Thank you. Your enquiry has been sent and we will be in touch.', 'ok');
+            track('contact_form_submit', { service: data.projectType || 'unspecified', method: data.contactMethod });
+          } else {
+            if (json?.fields) Object.entries(json.fields).forEach(([n, m]) => setErr(n, m));
+            say((json?.error || 'We could not send your enquiry.') + ` You can also email ${EMAIL} or message us on WhatsApp.`, 'err');
+            track('contact_form_error', { status: res.status });
+          }
+        } catch {
+          say(`We could not reach the server, so your enquiry was not sent. Please email ${EMAIL} or message us on WhatsApp.`, 'err');
+          track('contact_form_error', { status: 0 });
+        } finally {
+          btn.disabled = false;
+          btnLabel.textContent = 'Send enquiry';
+          status.focus({ preventScroll: false });
+        }
+      });
+    }
+  </script>
+</Base>
+
+<style>
+  .contact { padding-bottom: var(--section); }
+  .next { border-top: 1px solid var(--line); }
+  .next__list { display: grid; gap: 2.5rem; }
+  .next__item { display: grid; gap: 0.9rem; align-content: start; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+  .next__n { font-family: var(--font-display); font-size: clamp(4rem, 9vw, 9rem); line-height: 0.85; color: transparent; -webkit-text-stroke: 1px var(--purple); }
+  .next__item p { color: var(--text-mute); max-width: 36ch; }
+  @media (min-width: 900px) { .next__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); } }
+  .contact__grid { display: grid; gap: clamp(3rem, 6vw, 6rem); padding-top: clamp(2rem, 4vw, 4rem); border-top: 1px solid var(--line); }
+  @media (min-width: 1000px) { .contact__grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+
+  .form { display: grid; gap: 1.75rem; }
+  .form__row { display: grid; gap: 1.75rem; }
+  @media (min-width: 700px) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .field { display: grid; gap: 0.5rem; border: 0; padding: 0; margin: 0; min-width: 0; align-content: start; }
+  .field label, .field legend { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mute); padding: 0; }
+  .field__opt { color: var(--text-dim); text-transform: none; letter-spacing: 0.04em; }
+  .field input[type='text'], .field input[type='email'], .field input[type='tel'], .field select, .field textarea {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0;
+    padding: 0.85rem 0; font-size: clamp(1.05rem, 1.4vw, 1.3rem); color: var(--white); transition: border-color 0.3s; appearance: none; -webkit-appearance: none;
+  }
+  .field textarea { resize: vertical; min-height: 8rem; line-height: 1.5; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-bottom-color: var(--white); }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-bottom-color: var(--purple-tint); box-shadow: 0 2px 0 0 var(--purple-tint); }
+  .field [aria-invalid='true'] { border-bottom-color: #ff9d9d; }
+  .select { position: relative; }
+  .select::after { content: ''; position: absolute; right: 0.3rem; top: 50%; width: 0.55rem; height: 0.55rem; border-right: 1.5px solid var(--white); border-bottom: 1.5px solid var(--white); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .field select { padding-right: 2rem; cursor: pointer; }
+  .field select option { background: var(--surface-2); color: var(--white); }
+  .field__hint { font-size: var(--fs-small); color: var(--text-dim); }
+  .field__err { font-size: var(--fs-small); color: #ffb3b3; min-height: 0; }
+  .field__err:empty { display: none; }
+
+  .radios legend { margin-bottom: 0.75rem; }
+  .radios__row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .radio { position: relative; cursor: pointer; }
+  .radio input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .radio span { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.6rem 1.1rem; border: 1px solid var(--line-strong); font-family: var(--font-sans); font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--text-mute); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+  .radio input:checked + span { background: var(--white); color: var(--black); border-color: var(--white); }
+  .radio input:focus-visible + span { outline: 2px solid var(--purple-tint); outline-offset: 3px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.5rem; }
+  .form__privacy { font-size: var(--fs-small); color: var(--text-dim); max-width: 36ch; }
+  .form__status { font-size: 1rem; padding: 1rem 1.2rem; border: 1px solid transparent; }
+  .form__status:empty { display: none; }
+  .form__status:focus { outline: none; }
+  .form__status.is-ok { border-color: var(--purple); background: rgba(144, 84, 168, 0.14); color: var(--white); }
+  .form__status.is-err { border-color: #ff9d9d; background: rgba(255, 120, 120, 0.08); color: #ffd0d0; }
+
+  .direct { align-self: start; padding: clamp(1.5rem, 2.6vw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
+  .direct :global(.direct__photo) { margin-bottom: 1.75rem; }
+  /* only pin the card when the screen is tall enough to show all of it */
+  @media (min-width: 1000px) and (min-height: 960px) { .direct { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
+  .direct__list { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+  .direct__list li { display: grid; gap: 0.35rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  .direct__big { font-size: clamp(1.1rem, 1.5vw, 1.4rem); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  a.direct__big { transition: color 0.25s; }
+  a.direct__big:hover { color: var(--purple-tint); }
+  .direct__socials { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .direct__wa { margin-top: 1.5rem; }
+</style>

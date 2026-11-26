@@ -1,0 +1,33 @@
+---
+/**
+ * Supporting brand graphic: concentric half-ovals split by a gap.
+ * It echoes the geometry of the official emblem but is NOT the logo;
+ * the logo itself is always rendered from the official PNG files.
+ */
+interface Props { class?: string; gap?: number; mono?: boolean; title?: string }
+const { class: cls = '', gap = 14, mono = false, title } = Astro.props;
+const tiers = [
+  { rx: 116, ry: 100, fill: 'var(--purple)' },
+  { rx: 96, ry: 81.5, fill: 'var(--purple-mid)' },
+  { rx: 76, ry: 64, fill: 'var(--purple-deep)' },
+];
+const half = (rx: number, ry: number, side: 1 | -1) =>
+  `M ${side * gap},${-ry} A ${rx} ${ry} 0 0 ${side === 1 ? 1 : 0} ${side * gap},${ry} Z`;
+---
+<svg class:list={['aperture', cls]} viewBox="-140 -110 280 220" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false">
+  <g class="aperture__half aperture__half--l">
+    {tiers.map((t, i) => (
+      <path d={half(t.rx, t.ry, -1)} fill={mono ? 'none' : t.fill} stroke={mono ? 'currentColor' : 'none'} stroke-width={mono ? 0.6 : 0} class={`aperture__tier aperture__tier--${i}`} vector-effect="non-scaling-stroke" />
+    ))}
+  </g>
+  <g class="aperture__half aperture__half--r">
+    {tiers.map((t, i) => (
+      <path d={half(t.rx, t.ry, 1)} fill={mono ? 'none' : t.fill} stroke={mono ? 'currentColor' : 'none'} stroke-width={mono ? 0.6 : 0} class={`aperture__tier aperture__tier--${i}`} vector-effect="non-scaling-stroke" />
+    ))}
+  </g>
+</svg>
+
+<style>
+  .aperture { overflow: visible; }
+  .aperture__half { will-change: transform; }
+</style>

@@ -1,0 +1,308 @@
+---
+/**
+ * One signature section per service page. Each has its own layout and
+ * interaction so the four pages do not read as one template:
+ *   digital-marketing : scroll sequence  Seen > Relevant > Chosen
+ *   creative-studio   : the launch film, plus the formats we deliver
+ *   ai-workflows      : before / after toggle, and an honest scope panel
+ *   growth-systems    : the customer journey as keyboard-accessible tabs
+ */
+import { Image, getImage } from 'astro:assets';
+import ServiceVisual from './ServiceVisual.astro';
+import stage from '../assets/gen/atmosphere-stage.png';
+import filmStill from '../assets/work/film-still-1.png';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+const sequence = [
+  { w: 'Seen', q: 'Can the right people find you?', d: 'Search visibility, an active social presence and paid reach put your business in front of people who are already looking for what you offer.', tags: ['SEO', 'Paid Advertising', 'Social Media Marketing'] },
+  { w: 'Relevant', q: 'Do they see why you matter to them?', d: 'Audience research, positioning and content strategy shape a message that speaks to what your customers actually care about.', tags: ['Audience Research', 'Brand Positioning', 'Content Strategy'] },
+  { w: 'Chosen', q: 'Is it easy to say yes?', d: 'Campaigns with one clear next step, measured and refined so that more of the right people act.', tags: ['Campaign Development', 'Social Media Management', 'Marketing Analytics'] },
+];
+
+const formats = [
+  { r: '16 / 9', n: '16:9', t: 'Commercials, explainers, presentations' },
+  { r: '9 / 16', n: '9:16', t: 'Stories, reels and vertical video' },
+  { r: '1 / 1', n: '1:1', t: 'Feed posts and carousels' },
+  { r: '4 / 5', n: '4:5', t: 'Portrait feed and print-ready artwork' },
+];
+
+const scope = {
+  is: ['A consultation to find where automation genuinely helps', 'Workflows built on established tools you can keep', 'A small, clearly scoped first project', 'Documentation and handover to your team'],
+  not: ['A proprietary AI platform or software product', 'A promise to replace your people', 'Automation for its own sake', 'A black box you cannot inspect or change'],
+};
+
+const journey = [
+  { n: 'Discovery', think: 'I have a need. Who can help?', build: 'Channels and content that put you in front of the right people, with tracking that shows where they came from.' },
+  { n: 'Interest', think: 'This looks relevant. Tell me more.', build: 'Landing pages and offers that answer the first questions and give people a reason to get in touch.' },
+  { n: 'Trust', think: 'Can I rely on these people?', build: 'Prompt replies, useful follow-up and a clear picture of how you work, so interest does not cool.' },
+  { n: 'Conversion', think: 'I am ready. What do I do now?', build: 'A short, obvious path to buy, book or sign, and a review of every point where people hesitate.' },
+  { n: 'Growth', think: 'That went well. What else can you do?', build: 'Onboarding, check-ins and referral prompts that turn one sale into a lasting relationship.' },
+];
+
+const poster = slug === 'creative-studio' ? (await getImage({ src: filmStill, width: 1280, format: 'webp' })).src : '';
+---
+{slug === 'digital-marketing' && (
+  <section class="section sig sig--seq" aria-labelledby="sig-dm">
+    <div class="wrap">
+      <div class="shead__meta"><h2 class="label" id="sig-dm"><i></i>How it adds up</h2><p class="label">03 steps</p></div>
+      <ol class="seq">
+        {sequence.map((s, i) => (
+          <li class="seq__row" data-seq>
+            <p class="seq__w" aria-hidden="true">{s.w}</p>
+            <div class="seq__body">
+              <p class="label label--accent">0{i + 1} / Be {s.w.toLowerCase()}</p>
+              <h3 class="seq__q">{s.q}</h3>
+              <p class="body">{s.d}</p>
+              <ul class="chips">{s.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+{slug === 'creative-studio' && (
+  <>
+    <figure class="band" data-clip>
+      <Image src={stage} alt="A dark studio stage with a single vertical blade of purple light and thin black frames standing around it." widths={[640, 1024, 1360]} sizes="100vw" loading="lazy" data-parallax="0.08" />
+    </figure>
+    <section class="section section--paper sig sig--reel" aria-labelledby="sig-cs">
+      <div class="wrap">
+        <header class="shead shead--split">
+          <div class="shead__meta"><p class="label"><i></i>From the studio</p><p class="label">Census Bold launch film / 0:54</p></div>
+          <h2 class="h2 shead__title" id="sig-cs" data-split>Watch the work.</h2>
+          <p class="body shead__aside" data-reveal>Our own launch film, designed and animated in-house. It is the clearest example we can show of how we think about motion: type that carries the argument, and a brand shape that does real work.</p>
+        </header>
+        <figure class="reel" data-clip>
+          <video controls playsinline preload="none" poster={poster} data-track-video="service-creative-studio">
+            <source src="/media/census-bold-film.mp4" type="video/mp4" />
+            <a href="/media/census-bold-film.mp4">Download the film (MP4)</a>
+          </video>
+        </figure>
+        <p class="reel__more" data-reveal><a class="link" href="/work/census-bold-launch-film/">Read about this project</a></p>
+      </div>
+    </section>
+    <section class="section sig sig--formats" aria-labelledby="sig-fm">
+      <div class="wrap">
+        <header class="shead shead--split">
+          <div class="shead__meta"><p class="label"><i></i>Delivery</p><p class="label">Planned from the brief</p></div>
+          <h2 class="h2 shead__title" id="sig-fm" data-split>Made for<br /><span class="dim">every screen.</span></h2>
+          <p class="body shead__aside" data-reveal>Where the work will be seen shapes how it is made. We plan every format at the start, so nothing is cropped as an afterthought.</p>
+        </header>
+        <ul class="formats">
+          {formats.map((f, i) => (
+            <li class="format" data-reveal data-delay={String(i * 0.08)}>
+              <div class="format__stage"><span class="format__frame" style={`aspect-ratio:${f.r}`}><b>{f.n}</b></span></div>
+              <p class="format__t">{f.t}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </>
+)}
+
+{slug === 'ai-workflows' && (
+  <section class="section sig sig--flow" aria-labelledby="sig-ai" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>The idea</p><p class="label">Illustration, not a product</p></div>
+        <h2 class="h2 shead__title" id="sig-ai" data-split>From scattered tasks<br /><span class="dim">to one clear flow.</span></h2>
+        <p class="body shead__aside" data-reveal>The same work, organised. Switch between the two views to see what a designed workflow changes.</p>
+      </header>
+      <div class="ba" data-ba>
+        <div class="ba__controls" role="group" aria-label="Choose a view">
+          <button type="button" class="ba__btn" aria-pressed="true" data-ba-set="off">Today: scattered tasks</button>
+          <button type="button" class="ba__btn" aria-pressed="false" data-ba-set="on">Designed: one workflow</button>
+        </div>
+        <div class="ba__stage" data-ba-stage><ServiceVisual slug="ai-workflows" /></div>
+        <p class="ba__cap" data-ba-cap aria-live="polite">Tasks happen when someone remembers them. Nothing is connected, and nobody can see the whole picture.</p>
+      </div>
+
+      <div class="scope">
+        <div class="scope__col" data-reveal>
+          <h3 class="label label--accent">What this is</h3>
+          <ul>{scope.is.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div class="scope__col scope__col--not" data-reveal data-delay="0.08">
+          <h3 class="label">What this is not</h3>
+          <ul>{scope.not.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{slug === 'growth-systems' && (
+  <section class="section section--paper sig sig--journey" aria-labelledby="sig-gs">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>The journey</p><p class="label">05 stages</p></div>
+        <h2 class="h2 shead__title" id="sig-gs" data-split>Every stage<br />has a job.</h2>
+        <p class="body shead__aside" data-reveal>Choose a stage to see what your customer is thinking, and what we put in place to move them forward.</p>
+      </header>
+      <div class="jt" data-tabs>
+        <div class="jt__list" role="tablist" aria-label="Customer journey stages">
+          {journey.map((j, i) => (
+            <button class="jt__tab" role="tab" type="button" id={`jt-tab-${i}`} aria-controls={`jt-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <span class="jt__n">0{i + 1}</span><span class="jt__name">{j.n}</span>
+            </button>
+          ))}
+        </div>
+        {journey.map((j, i) => (
+          <div class="jt__panel" role="tabpanel" id={`jt-panel-${i}`} aria-labelledby={`jt-tab-${i}`} tabindex="0" hidden={i !== 0}>
+            <div class="jt__think">
+              <p class="label">What your customer is thinking</p>
+              <p class="jt__quote">"{j.think}"</p>
+            </div>
+            <div class="jt__build">
+              <p class="label">What we put in place</p>
+              <p class="jt__text">{j.build}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // digital marketing: each word fills in as its row reaches the middle of the screen
+  const rows = document.querySelectorAll<HTMLElement>('[data-seq]');
+  if (rows.length) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) rows.forEach((r) => r.classList.add('is-on'));
+    else {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-on'); }), { rootMargin: '-30% 0px -30% 0px' });
+      rows.forEach((r) => io.observe(r));
+    }
+  }
+
+  // ai workflows: before / after
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((ba) => {
+    const stage = ba.querySelector<HTMLElement>('[data-ba-stage]')!;
+    const cap = ba.querySelector<HTMLElement>('[data-ba-cap]')!;
+    const text = {
+      off: 'Tasks happen when someone remembers them. Nothing is connected, and nobody can see the whole picture.',
+      on: 'Each step hands over to the next. Routine work runs on its own, and a person makes the decision that matters.',
+    };
+    const set = (v: 'on' | 'off') => {
+      stage.classList.toggle('is-active', v === 'on');
+      cap.textContent = text[v];
+      ba.querySelectorAll<HTMLElement>('[data-ba-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.baSet === v)));
+    };
+    ba.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-ba-set]');
+      if (b) { set(b.dataset.baSet as 'on' | 'off'); window.cbTrack?.('service_interaction', { service: 'ai-workflows', view: b.dataset.baSet }); }
+    });
+    // show the designed state the first time it scrolls into view
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setTimeout(() => set('on'), 700); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(stage);
+  });
+
+  // growth systems: tabs (arrow keys, Home, End)
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+        panel.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { select(i); window.cbTrack?.('service_interaction', { service: 'growth-systems', stage: t.textContent?.trim() }); });
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        let n = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') n = 0;
+        else if (k === 'End') n = tabs.length - 1;
+        if (n > -1) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+</script>
+
+<style>
+  /* ---- digital marketing: sequence ---- */
+  .seq { margin-top: clamp(1rem, 3vw, 3rem); }
+  .seq__row { display: grid; gap: 1rem; padding-block: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--line); }
+  .seq__w { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(4.2rem, 17vw, 16rem); line-height: 0.84; color: var(--white); transition: color 0.9s var(--ease-out), -webkit-text-stroke-color 0.9s; -webkit-text-stroke: 1px transparent; }
+  :global(html.motion) .seq__row:not(.is-on) .seq__w { color: transparent; -webkit-text-stroke-color: rgba(255, 255, 255, 0.4); }
+  .seq__row:last-child .seq__w { color: var(--purple); }
+  .seq__body { display: grid; gap: 1rem; justify-items: start; align-content: end; transition: opacity 0.9s var(--ease-out) 0.1s, transform 1s var(--ease-out) 0.1s; }
+  :global(html.motion) .seq__row:not(.is-on) .seq__body { opacity: 0.25; transform: translateY(14px); }
+  .seq__q { font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; }
+  @media (min-width: 1000px) {
+    .seq__row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+    /* sized so the longest word ("Relevant") plus its indent stays inside its column */
+    .seq__w { font-size: clamp(6rem, 12.5vw, 13rem); white-space: nowrap; }
+    .seq__row:nth-child(2) .seq__w { padding-left: 4vw; }
+    .seq__row:nth-child(3) .seq__w { padding-left: 8vw; }
+  }
+
+  /* ---- creative studio ---- */
+  .band { height: clamp(16rem, 52vw, 44rem); overflow: hidden; background: var(--surface); }
+  .band :global(img) { width: 100%; height: 118%; object-fit: cover; }
+  .reel video { width: 100%; aspect-ratio: 16 / 9; background: #fff; display: block; box-shadow: 0 30px 80px -30px rgba(34, 11, 44, 0.45); }
+  .reel__more { margin-top: 1.5rem; }
+  /* Each cell draws its own hairline, so nothing shows before a cell fades in. */
+  .formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px; }
+  .format { box-shadow: 0 0 0 1px var(--line); padding: clamp(1rem, 2vw, 2rem); display: grid; gap: 1.25rem; }
+  .format__stage { height: clamp(9rem, 20vw, 16rem); display: grid; place-items: center; }
+  .format__frame { height: 100%; max-width: 100%; max-height: 100%; border: 1px solid var(--line-strong); display: grid; place-items: center; position: relative; transition: border-color 0.4s, background-color 0.4s; }
+  .format__frame[style*='16 / 9'] { height: auto; width: 100%; }
+  .format__frame b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2.4rem); color: var(--text-dim); transition: color 0.4s; }
+  .format:hover .format__frame { border-color: var(--purple); background: rgba(144, 84, 168, 0.12); }
+  .format:hover .format__frame b { color: var(--white); }
+  .format__t { font-size: var(--fs-small); color: var(--text-mute); }
+  @media (min-width: 900px) { .formats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* ---- ai workflows ---- */
+  .ba { border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface) 0%, var(--ink) 100%); }
+  .ba__controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .ba__btn { min-height: 3.5rem; padding: 0.9rem 1rem; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); transition: background-color 0.4s, color 0.4s; }
+  .ba__btn + .ba__btn { border-left: 1px solid var(--line); }
+  .ba__btn[aria-pressed='true'] { background: var(--white); color: var(--black); }
+  .ba__btn:focus-visible { outline-offset: -4px; }
+  .ba__stage { padding: clamp(1.5rem, 4vw, 4rem); display: grid; place-items: center; overflow: hidden; }
+  .ba__stage :global(.sv) { max-width: 30rem; }
+  .ba__cap { padding: 1.25rem clamp(1rem, 2vw, 2rem); border-top: 1px solid var(--line); color: var(--text-mute); min-height: 4.6rem; }
+  .scope { display: grid; gap: 1px; padding: 1px; margin-top: clamp(2rem, 4vw, 4rem); }
+  .scope__col { box-shadow: 0 0 0 1px var(--line); padding: clamp(1.5rem, 3vw, 3rem); }
+  .scope__col ul { margin-top: 1.5rem; display: grid; gap: 0; }
+  .scope__col li { position: relative; padding: 1rem 0 1rem 2.2rem; border-top: 1px solid var(--line); font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+  .scope__col li::before { content: ''; position: absolute; left: 0.1rem; top: 1.45rem; width: 0.95rem; height: 0.5rem; border-left: 2px solid var(--purple); border-bottom: 2px solid var(--purple); transform: rotate(-45deg); }
+  .scope__col--not li { color: var(--text-mute); }
+  .scope__col--not li::before { width: 0.9rem; height: 0; border-left: 0; border-bottom: 2px solid var(--text-dim); transform: none; top: 1.75rem; }
+  @media (min-width: 900px) { .scope { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* ---- growth systems ---- */
+  .jt__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); position: relative; }
+  .jt__tab { position: relative; display: grid; gap: 0.5rem; justify-items: start; text-align: left; padding: 1.25rem 0.5rem 1.25rem 0; color: var(--text-dim); transition: color 0.4s; min-height: 3rem; }
+  .jt__tab::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--purple); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease-out); }
+  .jt__tab[aria-selected='true'] { color: var(--purple-ink); }
+  .jt__tab[aria-selected='true']::before { transform: scaleX(1); }
+  .jt__tab:hover { color: var(--purple-ink); }
+  .jt__n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; }
+  .jt__name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1rem, 3.4vw, 3.4rem); line-height: 1; }
+  .jt__panel { display: grid; gap: 2rem; padding-top: clamp(2rem, 5vw, 5rem); animation: jt-in 0.7s var(--ease-out); }
+  .jt__panel[hidden] { display: none; }
+  @keyframes jt-in { from { opacity: 0; transform: translateY(12px); } }
+  .jt__quote { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.2rem, 5.4vw, 5.6rem); line-height: 0.95; margin-top: 1rem; color: var(--purple); text-wrap: balance; }
+  .jt__text { font-size: clamp(1.2rem, 1.9vw, 1.8rem); line-height: 1.35; letter-spacing: -0.01em; margin-top: 1rem; max-width: 30ch; }
+  @media (max-width: 700px) {
+    .jt__list { grid-template-columns: repeat(5, auto); overflow-x: auto; scrollbar-width: none; gap: 1.25rem; }
+    .jt__list::-webkit-scrollbar { display: none; }
+    .jt__name { font-size: 1.5rem; white-space: nowrap; }
+    .jt__tab { padding-right: 0; }
+  }
+  @media (min-width: 1000px) { .jt__panel { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 4rem; align-items: end; } }
+</style>

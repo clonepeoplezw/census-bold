@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../config/site';
+import { services } from '../data/services';
+import { analyticsEnabled } from '../config/analytics';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a href="/" aria-label="Census Bold, home"><Logo width={220} /></a>
+        <p class="ftr__line">Digital marketing, creative production and intelligent growth systems for modern businesses.</p>
+        <p class="label"><i></i>{site.locality}, {site.country}</p>
+      </div>
+
+      <nav class="ftr__col" aria-label="Footer: site">
+        <h2 class="label">Site</h2>
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="ftr__col" aria-label="Footer: services">
+        <h2 class="label">Services</h2>
+        <ul>
+          {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="ftr__col">
+        <h2 class="label">Contact</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a></li>
+          <li><a href={site.whatsapp.href} target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp {site.whatsapp.display}</a></li>
+          <li><a href={site.phone.href} data-track="phone_click">{site.phone.display}</a></li>
+          {site.socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <p class="ftr__mega" aria-hidden="true">Marketing smarter. <span>Growing faster.</span></p>
+
+    <div class="ftr__bottom">
+      <span>© {year} {site.name}. A {site.parent} brand.</span>
+      <span class="ftr__links">
+        <a href="/privacy/">Privacy</a>
+        {analyticsEnabled && <button type="button" data-consent-open>Cookie preferences</button>}
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { border-top: 1px solid var(--line); padding-top: clamp(3.5rem, 7vw, 6rem); padding-bottom: 1.5rem; background: var(--black); position: relative; overflow: hidden; }
+  .ftr__top { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ftr__brand { grid-column: 1 / -1; display: grid; gap: 1.2rem; justify-items: start; }
+  .ftr__brand :global(img) { width: clamp(170px, 16vw, 220px); height: auto; }
+  .ftr__line { color: var(--text-mute); max-width: 34ch; }
+  .ftr__col:last-child { grid-column: 1 / -1; }
+  .ftr__col h2 { margin-bottom: 1rem; }
+  .ftr__col li a { display: inline-block; padding-block: 0.45rem; color: var(--text-mute); transition: color 0.25s; overflow-wrap: anywhere; }
+  .ftr__col li a:hover { color: var(--white); }
+  @media (min-width: 900px) {
+    .ftr__top { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); }
+    .ftr__brand, .ftr__col:last-child { grid-column: auto; }
+  }
+  /* Two stacked lines, sized so the longer one always fits inside the page width. */
+  .ftr__mega { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.4rem, 10.6vw, 12.2rem); line-height: 0.9; margin-top: clamp(3.5rem, 8vw, 8rem); white-space: nowrap; color: var(--white); }
+  .ftr__mega span { display: block; color: transparent; -webkit-text-stroke: 1px var(--purple); }
+  @media (max-width: 700px) { .ftr__mega { white-space: normal; font-size: 17vw; } }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+  .ftr__links { display: flex; gap: 1.5rem; }
+  .ftr__links a, .ftr__links button { letter-spacing: inherit; text-transform: inherit; padding-block: 0.4rem; transition: color 0.25s; }
+  .ftr__links a:hover, .ftr__links button:hover { color: var(--white); }
+</style>

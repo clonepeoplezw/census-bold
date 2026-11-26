@@ -1,0 +1,49 @@
+/* Census Bold design tokens.
+   Purples are sampled directly from the official logo files. */
+:root {
+  /* colour */
+  --black: #080808;
+  --ink: #0d0c0f;
+  --surface: #131116;
+  --surface-2: #1a171f;
+  --white: #ffffff;
+  --paper: #f6f4f8;
+
+  --purple: #9054a8;        /* logo outer ring */
+  --purple-mid: #542766;    /* logo middle ring */
+  --purple-deep: #351742;   /* logo core */
+  --purple-ink: #220b2c;    /* logo wordmark */
+  --purple-tint: #c3a0d6;   /* lightened ring purple, for small text on black (AA) */
+
+  --text: #ffffff;
+  --text-mute: rgba(255, 255, 255, 0.7);
+  --text-dim: rgba(255, 255, 255, 0.56);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.3);
+
+  /* type */
+  --font-display: 'Anton', 'Arial Narrow', 'Helvetica Neue Condensed', Impact, sans-serif;
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fs-mega: clamp(4.2rem, 17.5vw, 19rem);
+  --fs-display: clamp(3.4rem, 11.5vw, 12.5rem);
+  --fs-h1: clamp(3rem, 9vw, 9.5rem);
+  --fs-h2: clamp(2.5rem, 5.6vw, 6.4rem);
+  --fs-h3: clamp(1.7rem, 3.2vw, 3.1rem);
+  --fs-lead: clamp(1.15rem, 1.55vw, 1.5rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.72rem;
+
+  /* space */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(5.5rem, 13vw, 13rem);
+  --maxw: 110rem;
+  --header-h: 4.75rem;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+}

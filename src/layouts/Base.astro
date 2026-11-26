@@ -1,0 +1,113 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/base.css';
+import antonUrl from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { site } from '../config/site';
+import { analytics } from '../config/analytics';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Full <title> override. By default " | Census Bold" is appended. */
+  rawTitle?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Hide the closing footer CTA (e.g. on the contact page). */
+  bare?: boolean;
+}
+const { title, description, rawTitle = false, ogImage = '/og.png', ogType = 'website', schema = [], noindex = false, bare = false } = Astro.props;
+const fullTitle = rawTitle ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogUrl = new URL(ogImage, site.url).href;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: `${site.url}/logo.png`,
+  image: `${site.url}/og.png`,
+  description: site.description,
+  slogan: site.tagline,
+  email: site.email,
+  telephone: site.phone.href.replace('tel:', ''),
+  address: { '@type': 'PostalAddress', addressLocality: site.locality, addressCountry: site.countryCode },
+  areaServed: [{ '@type': 'Country', name: 'Zimbabwe' }, { '@type': 'Continent', name: 'Africa' }],
+  parentOrganization: { '@type': 'Organization', name: site.parent },
+  ...(site.socials.length ? { sameAs: site.socials.map((s) => s.href) } : {}),
+};
+const allSchema = [orgSchema, ...schema];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={antonUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_ZW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {analytics.searchConsoleVerification && <meta name="google-site-verification" content={analytics.searchConsoleVerification} />}
+
+    {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <script is:inline>
+      // Enable motion states only when motion is allowed. If the motion module
+      // never reports in, drop the class so nothing stays hidden.
+      (function () {
+        var d = document.documentElement;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { d.classList.add('reduced'); return; }
+        d.classList.add('motion');
+        setTimeout(function () { if (!window.__cbMotion) d.classList.remove('motion'); }, 4000);
+        window.addEventListener('pageshow', function (e) { if (e.persisted) d.classList.remove('is-leaving'); });
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+      {!bare && <ClosingCTA />}
+    </main>
+    <Footer />
+    <Consent />
+    <div class="grain" aria-hidden="true"></div>
+    <div class="curtain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

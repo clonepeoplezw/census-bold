@@ -1,0 +1,109 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import { nav, site } from '../config/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="hdr" data-header>
+  <div class="hdr__in">
+    <a class="hdr__brand" href="/" aria-label="Census Bold, home">
+      <Logo width={156} loading="eager" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        {nav.filter((n) => n.href !== '/').map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}><span>{n.label}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__end">
+      <a class="btn btn--sm hdr__cta" href="/contact/" data-track="cta_click" data-track-label="header_lets_talk">Let's talk <Arrow /></a>
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="hdr__toggle-label" data-menu-label>Menu</span>
+        <span class="hdr__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu role="dialog" aria-modal="true" aria-label="Site menu" inert>
+  <div class="menu__in">
+    <nav aria-label="Menu">
+      <ul class="menu__list">
+        {nav.map((n, i) => (
+          <li style={`--i:${i}`}>
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+              <span class="menu__n">0{i + 1}</span>
+              <span class="menu__t">{n.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="menu__foot" style={`--i:${nav.length}`}>
+      <div>
+        <p class="label">Start a conversation</p>
+        <a class="menu__mail" href={`mailto:${site.email}`} data-track="email_click">{site.email}</a>
+      </div>
+      <div class="menu__actions">
+        <a class="btn btn--purple" href="/contact/" data-track="cta_click" data-track-label="menu_lets_talk">Let's talk <Arrow /></a>
+        <a class="btn btn--ghost" href={site.whatsapp.href} target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp <Arrow /></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 120; height: var(--header-h); transition: transform 0.6s var(--ease-out), background-color 0.4s, border-color 0.4s; border-bottom: 1px solid transparent; }
+  .hdr.is-solid { background: rgba(8, 8, 8, 0.92); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
+  .hdr.is-hidden { transform: translateY(-101%); }
+  :global(.menu-open) .hdr { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; transform: none; }
+  .hdr__in { height: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .hdr__brand { display: block; flex: none; padding-block: 0.5rem; }
+  .hdr__brand :global(img) { width: clamp(124px, 11vw, 156px); height: auto; }
+
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: clamp(1.2rem, 2.4vw, 2.6rem); }
+  .hdr__nav a { position: relative; display: block; padding: 0.9rem 0; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mute); transition: color 0.3s; }
+  .hdr__nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.55rem; height: 1px; background: var(--purple); transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease-out); }
+  .hdr__nav a:hover, .hdr__nav a[aria-current] { color: var(--white); }
+  .hdr__nav a:hover::after, .hdr__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+
+  .hdr__end { display: flex; align-items: center; gap: 0.75rem; }
+  .hdr__cta { display: none; }
+  .hdr__toggle { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; padding: 0 0 0 0.5rem; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hdr__toggle-icon { position: relative; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; transition: background-color 0.3s, border-color 0.3s; }
+  .hdr__toggle-icon i { position: absolute; width: 1rem; height: 1.5px; background: currentColor; transition: transform 0.5s var(--ease-out); }
+  .hdr__toggle-icon i:first-child { transform: translateY(-3px); }
+  .hdr__toggle-icon i:last-child { transform: translateY(3px); }
+  .hdr__toggle[aria-expanded='true'] .hdr__toggle-icon { background: var(--purple); border-color: var(--purple); }
+  .hdr__toggle[aria-expanded='true'] .hdr__toggle-icon i:first-child { transform: rotate(45deg); }
+  .hdr__toggle[aria-expanded='true'] .hdr__toggle-icon i:last-child { transform: rotate(-45deg); }
+
+  @media (min-width: 560px) { .hdr__cta { display: inline-flex; } }
+  @media (min-width: 1100px) {
+    .hdr__nav { display: block; }
+    .hdr__toggle { display: none; }
+  }
+
+  /* fullscreen menu */
+  .menu { position: fixed; inset: 0; z-index: 110; background: var(--ink); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--ease-in-out), visibility 0s 0.8s; overflow-y: auto; overscroll-behavior: contain; }
+  .menu.is-open { visibility: visible; clip-path: inset(0); transition: clip-path 0.8s var(--ease-in-out), visibility 0s; }
+  .menu__in { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: calc(var(--header-h) + 1.5rem) var(--gutter) 2rem; }
+  .menu__list { border-top: 1px solid var(--line); }
+  .menu__list li { border-bottom: 1px solid var(--line); overflow: hidden; }
+  .menu__list a { display: flex; align-items: baseline; gap: 1.2rem; padding-block: clamp(0.5rem, 1.6vh, 1rem); transform: translateY(110%); transition: transform 0.9s var(--ease-out) calc(0.15s + var(--i) * 0.05s), color 0.3s; }
+  .menu.is-open .menu__list a { transform: none; }
+  .menu__n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; color: var(--purple-tint); width: 2rem; flex: none; }
+  .menu__t { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.6rem, min(13vw, 9.5vh), 6rem); line-height: 1; }
+  .menu__list a[aria-current] .menu__t, .menu__list a:hover .menu__t { color: var(--purple); }
+  .menu__foot { display: grid; gap: 1.5rem; opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out); }
+  .menu.is-open .menu__foot { opacity: 1; transform: none; transition-delay: 0.5s; }
+  .menu__mail { display: inline-block; margin-top: 0.4rem; font-size: clamp(1.1rem, 4.6vw, 1.5rem); padding-block: 0.4rem; border-bottom: 1px solid var(--purple); }
+  .menu__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (min-width: 700px) { .menu__foot { grid-template-columns: 1fr auto; align-items: end; } }
+  @media (min-width: 1100px) { .menu { display: none; } }
+</style>

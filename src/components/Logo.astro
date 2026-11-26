@@ -1,0 +1,10 @@
+---
+// Official Census Bold logo, rendered from the supplied artwork (never redrawn).
+import { Image } from 'astro:assets';
+import onDark from '../assets/brand/logo-on-dark.png';
+import onLight from '../assets/brand/logo-on-light.png';
+interface Props { variant?: 'dark' | 'light'; width?: number; class?: string; loading?: 'eager' | 'lazy' }
+const { variant = 'dark', width = 168, class: cls, loading = 'lazy' } = Astro.props;
+const src = variant === 'dark' ? onDark : onLight;
+---
+<Image src={src} alt="Census Bold" width={width} densities={[1, 2, 3]} class={cls} loading={loading} format="webp" quality={95} />

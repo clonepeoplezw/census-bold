@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import arches from '../assets/gen/atmosphere-arches.png';
+import Photo from '../components/Photo.astro';
+import meeting from '../assets/people/meeting.png';
+import { services } from '../data/services';
+import { site } from '../config/site';
+
+const beliefs = [
+  { t: 'Systems over tactics', d: 'A single post or advert rarely changes a business. Connected marketing, creative and follow-up does.' },
+  { t: 'Outcomes over activity', d: 'We judge the work by what it makes happen for the business, not by how much of it there is.' },
+  { t: 'Clarity over jargon', d: 'If we cannot explain a recommendation in plain language, it is not ready to be recommended.' },
+  { t: 'People in charge', d: 'Technology supports the thinking. People make the decisions that matter and stay accountable for them.' },
+];
+---
+<Base title="About Census Bold" description="Census Bold is a growth agency operating under Clone People in Harare, Zimbabwe. We combine marketing, creative production and technology to help businesses grow with confidence.">
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__meta"><p class="label"><i></i>About</p><p class="label">A {site.parent} brand / {site.locality}</p></div>
+      <div class="phead__row">
+        <h1 class="display phead__title" data-split="chars" data-split-now data-split-delay="0.3">A growth partner.<br /><span class="accent">Not a vendor.</span></h1>
+        <p class="lead phead__lead" data-reveal data-delay="0.7">Census Bold helps businesses grow through intelligent marketing, creative storytelling, digital experiences and data-driven strategy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight about-fig">
+    <div class="wrap">
+      <figure class="fig" data-clip>
+        <Image src={arches} alt="Abstract sculpture of concentric purple arches on a black background." widths={[640, 1024, 1360]} sizes="(min-width: 1760px) 1640px, 92vw" loading="eager" data-parallax="0.06" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="two__label"><p class="label"><i></i>Who we are</p></div>
+      <div class="two__body">
+        <h2 class="h2" data-split>Marketing, creative and technology, working as one.</h2>
+        <div class="two__cols">
+          <p class="body" data-reveal>Businesses do not need more content, bigger advertising budgets or new technology for its own sake. They need better systems, clearer communication, the right audiences and a way to turn opportunity into measurable results.</p>
+          <p class="body" data-reveal data-delay="0.08">That is the idea Census Bold is built on. We bring marketing expertise, creative production and technology together so that strategy, the work and the follow-through are planned by the same team, not handed between suppliers.</p>
+        </div>
+        <Photo src={meeting} alt="A consultant in a purple blazer shaking hands with a client across a dark meeting table, both smiling." ratio="16 / 9" sizes="(min-width: 900px) 70vw, 92vw" class="two__photo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap mv">
+      <div class="mv__item">
+        <p class="label"><i></i>Mission</p>
+        <p class="mv__text" data-split>To empower businesses with intelligent marketing systems that combine creativity, automation and data to achieve sustainable growth.</p>
+      </div>
+      <div class="mv__item">
+        <p class="label"><i></i>Vision</p>
+        <p class="mv__text" data-split>To become one of Africa's leading AI-powered marketing and growth companies, helping businesses transform how they market, operate and scale.</p>
+      </div>
+      <div class="mv__promise">
+        <p class="label"><i></i>Our promise</p>
+        <p class="h2" data-split>We help businesses market smarter, automate faster and grow with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="two__label"><p class="label"><i></i>Where we are today</p></div>
+      <div class="two__body">
+        <h2 class="h2" data-split>Launched, focused and building.</h2>
+        <div class="two__cols">
+          <p class="body" data-reveal>Census Bold is a new company, and we would rather say so than pretend otherwise. Our focus right now is digital marketing and creative services: strategy, social, advertising, content, motion and film.</p>
+          <p class="body" data-reveal data-delay="0.08">AI workflows and automation are part of where we are heading. Today we offer them as a consulting and implementation capability that we are developing carefully, one well-scoped project at a time. You will not find invented case studies or borrowed numbers on this site.</p>
+        </div>
+        <p data-reveal style="margin-top:2rem"><a class="link" href="/work/">See our work and concept studies <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap two">
+      <div class="two__label"><p class="label"><i></i>{site.parent}</p></div>
+      <div class="two__body">
+        <h2 class="h2" data-split>The studio behind the work.</h2>
+        <div class="two__cols">
+          <p class="body" data-reveal>Census Bold operates under {site.parent}, a creative company specialising in storytelling, animation, design and digital experiences. {site.parent} is where our motion graphics, animation and film are made.</p>
+          <p class="body" data-reveal data-delay="0.08">For clients, that means the people shaping the strategy sit alongside the people producing the creative. Ideas are not lost in a handover, and the finished work serves the purpose it was commissioned for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>What we believe</p><p class="label">04 principles</p></div>
+        <h2 class="h2 shead__title" data-split>How we think<br /><span class="dim">about the work.</span></h2>
+      </header>
+      <ol class="rows">
+        {beliefs.map((b, i) => (
+          <li class="row" data-reveal>
+            <span class="row__n">0{i + 1}</span>
+            <h3 class="row__t">{b.t}</h3>
+            <p class="row__d">{b.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>What we do</p><p class="label">04 disciplines</p></div>
+        <h2 class="h2 shead__title" data-split>Four ways<br /><span class="dim">we can help.</span></h2>
+      </header>
+      <ul class="svc-links">
+        {services.map((s) => (
+          <li data-reveal>
+            <a href={`/services/${s.slug}/`}>
+              <span class="label label--accent">{s.num}</span>
+              <span class="svc-links__name">{s.name}</span>
+              <span class="svc-links__beat">{s.beat}</span>
+              <span class="svc-links__arrow"><Arrow /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-fig { padding-block: 0 clamp(1rem, 3vw, 3rem); }
+  .fig { overflow: hidden; aspect-ratio: 21 / 9; background: var(--surface); }
+  .fig :global(img) { width: 100%; height: 116%; object-fit: cover; }
+  @media (max-width: 700px) { .fig { aspect-ratio: 4 / 3; } }
+
+  .two { display: grid; gap: 1.5rem; }
+  .two__cols { display: grid; gap: 1.2rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .two__cols :global(.body + .body) { margin-top: 0; }
+  .two__body :global(.two__photo) { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  @media (max-width: 700px) { .two__body :global(.two__photo) { aspect-ratio: 4 / 3 !important; } }
+  @media (min-width: 900px) {
+    .two { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
+    .two__label { grid-column: 1 / span 3; padding-top: 0.8rem; }
+    .two__body { grid-column: 4 / -1; }
+    .two__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  }
+
+  .mv { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .mv__text { font-size: clamp(1.4rem, 2.3vw, 2.2rem); line-height: 1.25; letter-spacing: -0.015em; margin-top: 1.25rem; max-width: 26ch; font-weight: 500; }
+  .mv__promise { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+  .mv__promise .h2 { margin-top: 1.5rem; max-width: 18ch; }
+  @media (min-width: 900px) { .mv { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; } .mv__promise { grid-column: 1 / -1; } }
+
+  .svc-links { border-top: 1px solid var(--line); }
+  .svc-links a { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem; padding-block: clamp(1.2rem, 2.4vw, 2rem); border-bottom: 1px solid var(--line); transition: padding 0.5s var(--ease-out), color 0.3s; }
+  .svc-links__name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2rem, 5vw, 4.6rem); line-height: 1; }
+  .svc-links__beat { display: none; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+  .svc-links__arrow :global(svg) { width: 1.5rem; height: 1.5rem; transition: transform 0.4s var(--ease-out); }
+  .svc-links a:hover { padding-left: 1rem; color: var(--purple-tint); }
+  .svc-links a:hover .svc-links__arrow :global(svg) { transform: translate(4px, -4px); }
+  @media (min-width: 900px) { .svc-links a { grid-template-columns: 4rem minmax(0, 1fr) auto auto; } .svc-links__beat { display: block; padding-right: 2rem; } }
+</style>

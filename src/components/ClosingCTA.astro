@@ -1,0 +1,36 @@
+---
+import Aperture from './Aperture.astro';
+import Arrow from './Arrow.astro';
+import { site } from '../config/site';
+interface Props { title?: string[]; body?: string; label?: string }
+const {
+  title = ['Ready to make', 'your next move?'],
+  body = "Let's explore how better marketing, stronger creative and intelligent systems can help your business move forward.",
+  label = 'Start a conversation',
+} = Astro.props;
+---
+<section class="cta" data-cta aria-labelledby="cta-title">
+  <div class="cta__art" aria-hidden="true"><Aperture class="cta__aperture" gap={10} /></div>
+  <div class="wrap cta__in">
+    <p class="label label--accent"><i></i>Next step</p>
+    <h2 class="display cta__title" id="cta-title" data-split="chars">{title.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+    <div class="cta__row">
+      <p class="lead" data-reveal>{body}</p>
+      <div class="cta__actions" data-reveal data-delay="0.1">
+        <a class="btn btn--purple" href="/contact/" data-track="cta_click" data-track-label="closing_start_conversation">{label} <Arrow /></a>
+        <a class="btn btn--ghost" href={site.whatsapp.href} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="closing">WhatsApp us <Arrow /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; overflow: hidden; padding-block: clamp(6rem, 15vw, 15rem); border-top: 1px solid var(--line); background: var(--ink); isolation: isolate; }
+  .cta__art { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; opacity: 0.55; }
+  .cta__art :global(.cta__aperture) { width: min(120vw, 105rem); max-width: none; height: auto; }
+  .cta__art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 0%, var(--ink) 72%); }
+  .cta__title { margin-top: 1.5rem; }
+  .cta__row { margin-top: clamp(2rem, 4vw, 4rem); display: grid; gap: 2rem; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (min-width: 900px) { .cta__row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+</style>

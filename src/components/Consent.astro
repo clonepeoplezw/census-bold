@@ -1,0 +1,62 @@
+---
+/**
+ * Consent banner + tag loader.
+ * Renders nothing unless at least one tracking ID is configured (see .env.example).
+ * No third-party script is requested before the visitor accepts.
+ */
+import { analytics, analyticsEnabled } from '../config/analytics';
+---
+{analyticsEnabled && (
+  <div class="consent" data-consent hidden role="region" aria-label="Cookie consent">
+    <p class="consent__text">We use analytics and advertising cookies to understand how this site is used and to measure our marketing. You can accept or decline. <a class="prose-link" href="/privacy/">Privacy</a></p>
+    <div class="consent__actions">
+      <button class="btn btn--sm btn--ghost" type="button" data-consent-set="denied">Decline</button>
+      <button class="btn btn--sm" type="button" data-consent-set="granted">Accept</button>
+    </div>
+  </div>
+  <script is:inline define:vars={{ ids: analytics }}>
+    (function () {
+      var KEY = 'cb-consent';
+      var banner = document.querySelector('[data-consent]');
+      var loaded = false;
+      function s(src) { var e = document.createElement('script'); e.async = true; e.src = src; document.head.appendChild(e); }
+      function load() {
+        if (loaded) return; loaded = true;
+        window.dataLayer = window.dataLayer || [];
+        if (ids.gtmId) {
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          s('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(ids.gtmId));
+        } else if (ids.ga4Id) {
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date()); window.gtag('config', ids.ga4Id);
+          s('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ids.ga4Id));
+        }
+        if (ids.metaPixelId) {
+          var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+          f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+          s('https://connect.facebook.net/en_US/fbevents.js');
+          f('init', ids.metaPixelId); f('track', 'PageView');
+        }
+        if (ids.linkedInPartnerId) {
+          window._linkedin_data_partner_ids = [ids.linkedInPartnerId];
+          s('https://snap.licdn.com/li.lms-analytics/insight.min.js');
+        }
+      }
+      function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} banner.hidden = true; if (v === 'granted') load(); }
+      var v = get();
+      if (v === 'granted') load(); else if (!v) banner.hidden = false;
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-consent-set]');
+        if (b) return set(b.getAttribute('data-consent-set'));
+        if (e.target.closest('[data-consent-open]')) banner.hidden = false;
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .consent { position: fixed; z-index: 130; left: 1rem; right: 1rem; bottom: 1rem; max-width: 34rem; margin-left: auto; padding: 1.25rem; background: var(--surface-2); border: 1px solid var(--line-strong); display: grid; gap: 1rem; }
+  .consent__text { font-size: var(--fs-small); color: var(--text-mute); }
+  .consent__actions { display: flex; gap: 0.6rem; justify-content: flex-end; }
+</style>

@@ -1,0 +1,162 @@
+---
+/**
+ * One original visual environment per service pillar. Pure SVG/CSS (plus the
+ * real launch-film preview for Creative Studio). They animate when the element
+ * (or an ancestor) carries .is-active.
+ */
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+const flow = [
+  { t: 'Enquiry', x: 70, y: 110, dx: 40, dy: 150 },
+  { t: 'Capture', x: 230, y: 110, dx: -90, dy: 250 },
+  { t: 'Research', x: 390, y: 110, dx: 60, dy: 40 },
+  { t: 'Draft', x: 390, y: 270, dx: -250, dy: -90 },
+  { t: 'Review', x: 230, y: 270, dx: 200, dy: 120, human: true },
+  { t: 'Follow-up', x: 70, y: 270, dx: 330, dy: -180 },
+  { t: 'Report', x: 230, y: 430, dx: -120, dy: -330 },
+];
+const journey = [
+  { t: 'Discovery', x: 40, y: 452 },
+  { t: 'Interest', x: 165, y: 396 },
+  { t: 'Trust', x: 300, y: 306 },
+  { t: 'Conversion', x: 430, y: 196 },
+  { t: 'Growth', x: 560, y: 70 },
+];
+const journeyPath = 'M40 452 C 100 440, 120 410, 165 396 S 250 350, 300 306 S 380 240, 430 196 S 520 120, 560 70';
+---
+<div class={`sv sv--${slug}`} aria-hidden="true">
+  {slug === 'digital-marketing' && (
+    <svg viewBox="0 0 600 520" class="sv__svg">
+      <g class="sv__links" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M300 260 L120 112" pathLength="1" /><path d="M300 260 L300 78" pathLength="1" /><path d="M300 260 L492 120" pathLength="1" />
+        <path d="M300 260 L110 400" pathLength="1" /><path d="M300 260 L300 446" pathLength="1" /><path d="M300 260 L490 400" pathLength="1" />
+      </g>
+      <g class="sv__pop" style="--i:0"><rect x="64" y="56" width="112" height="112" class="sv__frame" /><rect x="76" y="68" width="88" height="56" class="sv__fill" /><path d="M76 138h60M76 150h40" class="sv__rule" /><text x="64" y="46" class="sv__t">Social 1:1</text></g>
+      <g class="sv__pop" style="--i:1"><rect x="262" y="8" width="76" height="134" class="sv__frame" /><rect x="272" y="18" width="56" height="84" class="sv__fill sv__fill--p" /><path d="M272 114h44M272 126h28" class="sv__rule" /><text x="350" y="22" class="sv__t">Story 9:16</text></g>
+      <g class="sv__pop" style="--i:2"><rect x="420" y="76" width="150" height="88" class="sv__frame" /><rect x="430" y="86" width="130" height="46" class="sv__fill" /><path d="M430 146h70" class="sv__rule" /><rect x="520" y="140" width="40" height="12" class="sv__fill sv__fill--p" /><text x="420" y="66" class="sv__t">Paid 16:9</text></g>
+      <g class="sv__pop" style="--i:3"><circle cx="84" cy="408" r="26" class="sv__frame" /><circle cx="124" cy="388" r="16" class="sv__frame" /><circle cx="122" cy="430" r="10" class="sv__fill sv__fill--p" /><text x="52" y="470" class="sv__t">Audience A</text></g>
+      <g class="sv__pop" style="--i:4"><path d="M250 486h100" class="sv__rule" /><rect x="256" y="462" width="14" height="24" class="sv__fill" /><rect x="278" y="450" width="14" height="36" class="sv__fill" /><rect x="300" y="438" width="14" height="48" class="sv__fill" /><rect x="322" y="420" width="14" height="66" class="sv__fill sv__fill--p" /><text x="250" y="506" class="sv__t">Measure</text></g>
+      <g class="sv__pop" style="--i:5"><circle cx="498" cy="404" r="30" class="sv__frame" /><circle cx="498" cy="404" r="18" class="sv__frame" /><circle cx="498" cy="404" r="6" class="sv__fill sv__fill--p" /><text x="462" y="470" class="sv__t">Audience B</text></g>
+      <g class="sv__core"><circle cx="300" cy="260" r="58" class="sv__hub" /><circle cx="300" cy="260" r="74" class="sv__ring" /><text x="300" y="256" text-anchor="middle" class="sv__t sv__t--on">Campaign</text><text x="300" y="272" text-anchor="middle" class="sv__t sv__t--on">Strategy</text></g>
+    </svg>
+  )}
+
+  {slug === 'creative-studio' && (
+    <div class="sv__studio">
+      <div class="sv__viewer">
+        <video class="sv__video" data-lazy data-autoplay data-src="/media/census-bold-film-preview.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+        <span class="sv__corner sv__corner--tl"></span><span class="sv__corner sv__corner--tr"></span><span class="sv__corner sv__corner--bl"></span><span class="sv__corner sv__corner--br"></span>
+        <span class="sv__hud sv__hud--tl"><i></i>Preview</span>
+        <span class="sv__hud sv__hud--tr">16:9 / 24 fps</span>
+        <span class="sv__hud sv__hud--bl">Census Bold launch film</span>
+      </div>
+      <div class="sv__timeline">
+        <div class="sv__track"><span style="left:0;width:22%"></span><span style="left:24%;width:30%" class="p"></span><span style="left:56%;width:18%"></span><span style="left:76%;width:24%"></span></div>
+        <div class="sv__track"><span style="left:6%;width:40%"></span><span style="left:50%;width:44%"></span></div>
+        <div class="sv__track"><span style="left:0;width:14%" class="p"></span><span style="left:30%;width:12%"></span><span style="left:62%;width:30%" class="p"></span></div>
+        <div class="sv__playhead"></div>
+        <div class="sv__ticks"><span>Picture</span><span>Type</span><span>Sound</span></div>
+      </div>
+    </div>
+  )}
+
+  {slug === 'ai-workflows' && (
+    <svg viewBox="0 0 470 520" class="sv__svg">
+      <g class="sv__links" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M118 110h64" pathLength="1" /><path d="M278 110h64" pathLength="1" /><path d="M390 136v108" pathLength="1" />
+        <path d="M342 270h-64" pathLength="1" /><path d="M182 270h-64" pathLength="1" /><path d="M230 296v108" pathLength="1" />
+      </g>
+      {flow.map((n, i) => (
+        <g class:list={['sv__node', n.human && 'sv__node--human']} style={`--dx:${n.dx}px;--dy:${n.dy}px;--r:${(i % 2 ? -1 : 1) * (6 + i * 3)}deg;--i:${i}`}>
+          <rect x={n.x - 48} y={n.y - 26} width="96" height="52" />
+          <text x={n.x} y={n.y + 4} text-anchor="middle" class="sv__t sv__t--on">{n.t}</text>
+          {n.human && <text x={n.x} y={n.y + 44} text-anchor="middle" class="sv__t">Human decision</text>}
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {slug === 'growth-systems' && (
+    <svg viewBox="0 0 600 520" class="sv__svg">
+      <g class="sv__grid" stroke="currentColor" stroke-width="1">
+        {[70, 196, 306, 396, 452].map((y) => <path d={`M40 ${y}H560`} />)}
+      </g>
+      <path d={journeyPath} class="sv__path-bg" fill="none" />
+      <path d={journeyPath} class="sv__path" fill="none" pathLength="1" />
+      {journey.map((n, i) => (
+        <g class="sv__stop" style={`--i:${i}`}>
+          <circle cx={n.x} cy={n.y} r="7" />
+          <text x={i === 4 ? n.x : n.x + (i === 0 ? 0 : 14)} y={i === 4 ? n.y - 20 : n.y + (i === 0 ? 30 : 26)} text-anchor={i === 4 ? 'end' : 'start'} class="sv__t sv__t--on">0{i + 1} {n.t}</text>
+        </g>
+      ))}
+      <circle r="5" class="sv__runner" style={`offset-path:path('${journeyPath}')`} />
+    </svg>
+  )}
+</div>
+
+<style is:global>
+  .sv { width: 100%; color: rgba(255, 255, 255, 0.34); }
+  .sv__svg { width: 100%; height: auto; max-height: 100%; overflow: visible; }
+  .sv__t { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; fill: rgba(255, 255, 255, 0.56); }
+  .sv__t--on { fill: #fff; }
+  .sv__frame { fill: rgba(255, 255, 255, 0.025); stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; }
+  .sv__fill { fill: rgba(255, 255, 255, 0.14); }
+  .sv__fill--p { fill: var(--purple); }
+  .sv__rule { stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; fill: none; }
+  .sv__hub { fill: var(--purple-deep); stroke: var(--purple); stroke-width: 1; }
+  .sv__ring { fill: none; stroke: var(--purple); stroke-width: 1; stroke-dasharray: 2 6; transform-origin: 300px 260px; }
+  .is-active .sv__ring { animation: sv-spin 40s linear infinite; }
+  @keyframes sv-spin { to { transform: rotate(360deg); } }
+
+  /* shared: lines draw, items pop, when active */
+  .sv__links path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.5s var(--ease-in-out); }
+  .is-active .sv__links path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease-in-out) 0.25s; }
+  .sv__pop { opacity: 0; transform: scale(0.92); transform-box: fill-box; transform-origin: center; transition: opacity 0.3s, transform 0.3s; }
+  .is-active .sv__pop { opacity: 1; transform: none; transition: opacity 0.7s var(--ease-out) calc(0.35s + var(--i) * 0.08s), transform 0.9s var(--ease-out) calc(0.35s + var(--i) * 0.08s); }
+
+  /* creative studio */
+  .sv__studio { display: grid; gap: 1rem; }
+  .sv__viewer { position: relative; aspect-ratio: 16 / 9; background: #fff; overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.5s var(--ease-in-out); }
+  .is-active .sv__viewer { clip-path: inset(0); transition: clip-path 1.1s var(--ease-in-out) 0.1s; }
+  .sv__video { width: 100%; height: 100%; object-fit: cover; }
+  .sv__corner { position: absolute; width: 14px; height: 14px; border: solid var(--purple-ink); border-width: 0; }
+  .sv__corner--tl { top: 10px; left: 10px; border-top-width: 1px; border-left-width: 1px; }
+  .sv__corner--tr { top: 10px; right: 10px; border-top-width: 1px; border-right-width: 1px; }
+  .sv__corner--bl { bottom: 10px; left: 10px; border-bottom-width: 1px; border-left-width: 1px; }
+  .sv__corner--br { bottom: 10px; right: 10px; border-bottom-width: 1px; border-right-width: 1px; }
+  .sv__hud { position: absolute; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple-ink); background: rgba(255, 255, 255, 0.85); padding: 0.2rem 0.4rem; }
+  .sv__hud--tl { top: 18px; left: 18px; } .sv__hud--tr { top: 18px; right: 18px; } .sv__hud--bl { bottom: 18px; left: 18px; }
+  .sv__hud i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); margin-right: 0.5em; }
+  .sv__timeline { position: relative; display: grid; gap: 6px; padding: 10px 0 0 4.6rem; border-top: 1px solid var(--line); }
+  .sv__track { position: relative; height: 16px; background: rgba(255, 255, 255, 0.04); }
+  .sv__track span { position: absolute; top: 0; bottom: 0; background: rgba(255, 255, 255, 0.2); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .sv__track span.p { background: var(--purple); }
+  .is-active .sv__track span { transform: none; transition: transform 0.9s var(--ease-out) 0.5s; }
+  .sv__playhead { position: absolute; top: 4px; bottom: -4px; left: 4.6rem; width: 1px; background: #fff; }
+  .sv__playhead::before { content: ''; position: absolute; top: 0; left: -4px; border: 4.5px solid transparent; border-top-color: #fff; }
+  .is-active .sv__playhead { animation: sv-play 8s linear infinite; }
+  @keyframes sv-play { from { left: 4.6rem; } to { left: 100%; } }
+  .sv__ticks { position: absolute; left: 0; top: 10px; display: grid; gap: 6px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+  .sv__ticks span { height: 16px; line-height: 16px; }
+
+  /* ai workflows: scattered tasks pull into an ordered flow */
+  .sv__node { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); transform-box: fill-box; transform-origin: center; opacity: 0.5; transition: transform 0.6s var(--ease-in-out), opacity 0.4s; }
+  .is-active .sv__node { transform: none; opacity: 1; transition: transform 1.3s var(--ease-out) calc(var(--i) * 0.06s), opacity 0.8s calc(var(--i) * 0.06s); }
+  .sv__node rect { fill: var(--surface-2); stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; }
+  .sv__node--human rect { fill: var(--purple-deep); stroke: var(--purple); }
+  .sv--ai-workflows .sv__links path { transition-delay: 0s; }
+  .is-active .sv--ai-workflows .sv__links path, .sv--ai-workflows.is-active .sv__links path { transition-delay: 0.9s; }
+
+  /* growth systems: a connected journey */
+  .sv__grid path { opacity: 0.25; stroke-dasharray: 1 7; }
+  .sv__path-bg { stroke: rgba(255, 255, 255, 0.14); stroke-width: 1; }
+  .sv__path { stroke: var(--purple); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.4s; }
+  .is-active .sv__path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s var(--ease-in-out) 0.2s; }
+  .sv__stop { opacity: 0.3; transition: opacity 0.3s; }
+  .is-active .sv__stop { opacity: 1; transition: opacity 0.6s calc(0.3s + var(--i) * 0.4s); }
+  .sv__stop circle { fill: var(--black); stroke: #fff; stroke-width: 1.5; }
+  .sv__runner { fill: #fff; offset-distance: 0%; opacity: 0; }
+  .is-active .sv__runner { opacity: 1; animation: sv-run 5s var(--ease-in-out) 2.4s infinite; }
+  @keyframes sv-run { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+</style>

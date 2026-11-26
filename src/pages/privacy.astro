@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import { analyticsEnabled } from '../config/analytics';
+---
+<Base title="Privacy" description="How the Census Bold website handles the information you share with us and the cookies it may use.">
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__meta"><p class="label"><i></i>Privacy</p><p class="label">{site.name}</p></div>
+      <h1 class="display phead__title">Privacy</h1>
+    </div>
+  </section>
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="legal">
+        <h2>Enquiries</h2>
+        <p>When you send an enquiry through the contact form, we receive the details you enter: your name, company, email address, phone number, the service you are interested in, your budget range if given, your message and your preferred contact method. We use this information only to respond to your enquiry and discuss working together.</p>
+        <p>If you contact us by email, phone or WhatsApp, we receive the information you choose to share through those services.</p>
+
+        <h2>Cookies and analytics</h2>
+        {analyticsEnabled ? (
+          <p>With your consent, this site uses analytics and advertising tags to understand how the site is used and to measure our marketing. These are loaded only after you accept them in the cookie notice. You can change your choice at any time using the "Cookie preferences" link in the footer.</p>
+        ) : (
+          <p>This site does not currently load any analytics or advertising tags of our own. If we add them in future, they will load only after you give consent in a cookie notice, and this page will be updated.</p>
+        )}
+        <p>Our hosting provider may process technical information, such as your IP address, to deliver the site and keep it secure.</p>
+
+        <h2>Sharing</h2>
+        <p>We do not sell your personal information. We share it only with service providers that help us run the website and respond to enquiries.</p>
+
+        <h2>Your choices</h2>
+        <p>You can ask us what information we hold about you, or ask us to correct or delete it, by emailing <a class="prose-link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { max-width: 68ch; padding-bottom: var(--section); color: var(--text-mute); font-size: clamp(1.05rem, 1.2vw, 1.2rem); }
+  .legal h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1; color: var(--white); margin: 2em 0 0.7em; padding-top: 1em; border-top: 1px solid var(--line); }
+  .legal h2:first-child { margin-top: 0; }
+  .legal p { margin-bottom: 1.1em; }
+</style>

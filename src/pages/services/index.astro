@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import ServiceVisual from '../../components/ServiceVisual.astro';
+import { services } from '../../data/services';
+import { site } from '../../config/site';
+
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Census Bold services',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${site.url}/services/${s.slug}/` })),
+}];
+---
+<Base title="Services: Digital Marketing, Creative, AI Workflows and Growth Systems" description="Explore Census Bold services: digital marketing, creative studio, AI workflows and growth systems for businesses in Zimbabwe, across Africa and beyond." schema={schema}>
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__meta"><p class="label"><i></i>Services</p><p class="label">04 disciplines / 01 team</p></div>
+      <div class="phead__row">
+        <h1 class="display phead__title" data-split="chars" data-split-now data-split-delay="0.3">More than marketing.<br /><span class="accent">A better way to grow.</span></h1>
+        <p class="lead phead__lead" data-reveal data-delay="0.7">Better marketing starts with better thinking. Choose the discipline you need today, or let us plan how they work together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="svcs">
+    {services.map((s, i) => (
+      <article class="sblock" data-activate>
+        <div class="wrap sblock__in">
+          <div class="sblock__copy">
+            <p class="label"><span class="label--accent">{s.num}</span> / {s.name}{s.developing && <span class="tag sblock__tag">Developing capability</span>}</p>
+            <h2 class="h2 sblock__title" data-split>{s.headline.map((l, j) => <>{j > 0 && <br />}{l}</>)}</h2>
+            <p class="lead" data-reveal>{s.description}</p>
+            <ul class="chips" data-reveal>
+              {s.capabilities.map((c) => <li class="chip">{c.name}</li>)}
+            </ul>
+            <p data-reveal><a class="btn btn--ghost" href={`/services/${s.slug}/`} data-track="cta_click" data-track-label={`services_${s.slug}`}>Explore {s.name} <Arrow /></a></p>
+          </div>
+          <div class:list={['sblock__visual', i % 2 === 1 && 'sblock__visual--alt']} data-reveal><ServiceVisual slug={s.slug} /></div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <script>
+    // run each visual's animation when its block scrolls into view
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-active', e.isIntersecting)), { threshold: 0.35 });
+    document.querySelectorAll('[data-activate]').forEach((el) => io.observe(el));
+  </script>
+</Base>
+
+<style>
+  .sblock { border-top: 1px solid var(--line); padding-block: clamp(4rem, 9vw, 9rem); }
+  .sblock__in { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+  .sblock__copy { display: grid; gap: 1.5rem; justify-items: start; align-content: start; }
+  .sblock__tag { margin-left: 1rem; }
+  .sblock__title { margin-block: 0.5rem; }
+  .sblock__visual { border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface) 0%, var(--ink) 100%); padding: clamp(1.25rem, 3vw, 3rem); display: grid; place-items: center; min-height: 18rem; }
+  .sblock__visual :global(.sv) { max-width: 34rem; }
+  @media (min-width: 1000px) {
+    .sblock__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .sblock__visual--alt { order: -1; }
+    .sblock__title { font-size: clamp(2.5rem, 5vw, 5.5rem); }
+  }
+</style>

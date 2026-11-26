@@ -1,0 +1,471 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Aperture from '../components/Aperture.astro';
+import Arrow from '../components/Arrow.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Photo from '../components/Photo.astro';
+import ownerPhoto from '../assets/people/owner.png';
+import teamPhoto from '../assets/people/team.png';
+import { services } from '../data/services';
+import { projects } from '../data/work';
+import { site } from '../config/site';
+
+const articles = (await getCollection('insights')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+
+const principles = [
+  { t: 'Strategy first', d: 'Every execution should have a purpose. We decide what the work needs to achieve before we decide what it looks like.' },
+  { t: 'Creative thinking', d: 'Make ideas impossible to ignore. Attention is earned by work that is clear, distinctive and worth a second look.' },
+  { t: 'Intelligent execution', d: 'Use technology to improve how businesses work, where it genuinely helps and never for its own sake.' },
+  { t: 'Business impact', d: 'Prioritise meaningful outcomes over vanity metrics. Enquiries, customers and revenue matter more than likes.' },
+  { t: 'Continuous evolution', d: 'Stay curious, adaptive and forward-thinking. Markets move, and the work should move with them.' },
+];
+const approach = [
+  { t: 'Discover', d: 'Understand the business, audience, market and objectives.' },
+  { t: 'Strategize', d: 'Develop a direction based on the challenge and desired outcomes.' },
+  { t: 'Create & execute', d: 'Build the creative, marketing and digital systems needed.' },
+  { t: 'Measure & evolve', d: 'Evaluate performance, learn and continuously improve.' },
+];
+const industries = ['Financial Services', 'Retail and E-commerce', 'Real Estate', 'Technology', 'Telecommunications', 'Education', 'Healthcare', 'Hospitality', 'Logistics', 'Professional Services', 'Startups and SMEs', 'Corporate Organizations'];
+
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${site.url}/`,
+  description: site.description, publisher: { '@id': `${site.url}/#organization` },
+}];
+---
+<Base rawTitle title="Census Bold | Digital Marketing and Creative Growth Agency, Zimbabwe" description="Census Bold combines digital marketing, creative production and intelligent growth systems to help modern businesses reach further and grow smarter. Based in Harare, Zimbabwe." schema={schema}>
+  <Fragment slot="head">
+    <!-- Without JavaScript the service panels cannot be opened, so show them all. -->
+    <noscript><style is:inline>
+      .svc { display: block !important; }
+      .svc .svc__item { display: block !important; }
+      .svc .svc__detail { display: grid !important; grid-template-rows: 1fr !important; visibility: visible !important; opacity: 1 !important; }
+      .svc .svc__plus { display: none !important; }
+      .sv .sv__pop, .sv .sv__node, .sv .sv__stop { opacity: 1 !important; transform: none !important; }
+      .sv .sv__links path, .sv .sv__path { stroke-dashoffset: 0 !important; }
+      .sv .sv__viewer { clip-path: none !important; }
+      .sv .sv__track span { transform: none !important; }
+    </style></noscript>
+  </Fragment>
+
+  <!-- 01 HERO -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero__stage" aria-hidden="true">
+      <div class="hero__fallback"><Aperture class="hero__fallback-art" gap={7} /></div>
+      <canvas class="hero__canvas" data-hero-canvas></canvas>
+      <div class="hero__shade"></div>
+    </div>
+
+    <div class="wrap hero__in">
+      <p class="label hero__kicker" data-reveal><i></i>AI-powered growth for modern businesses</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line" data-hero-line="-1"><span data-split="chars" data-split-now data-split-delay="0.35">Your business.</span></span>
+        <span class="hero__line hero__line--2" data-hero-line="-0.5"><span data-split="chars" data-split-now data-split-delay="0.6">Your next <em>level.</em></span></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="lead hero__sub" data-reveal data-delay="1.1">Census Bold combines digital marketing, creative production and intelligent growth systems to help modern businesses reach further and grow smarter.</p>
+        <div class="hero__cta" data-reveal data-delay="1.25">
+          <a class="btn" href="#services" data-track="cta_click" data-track-label="hero_explore">Explore what we do <Arrow dir="down" /></a>
+          <a class="btn btn--ghost" href="/contact/" data-track="cta_click" data-track-label="hero_lets_talk">Let's talk <Arrow /></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap hero__meta" data-reveal data-delay="1.5">
+      <span class="label">{site.locality}, {site.country}</span>
+      <a class="hero__scroll label" href="#idea"><span>Scroll</span><i aria-hidden="true"></i></a>
+      <span class="label hero__meta-r">Marketing / Creative / Systems</span>
+    </div>
+  </section>
+
+  <!-- 02 THE CENTRAL IDEA -->
+  <section class="idea section" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <div class="shead__meta"><p class="label"><i></i>The shift</p><p class="label">01</p></div>
+      <h2 class="idea__title h1" id="idea-title" data-idea>
+        Your business isn't just competing for attention. <span class="idea__turn">It's competing for relevance.</span>
+      </h2>
+      <div class="idea__row">
+        <Photo src={ownerPhoto} alt="A business owner in a charcoal blazer and purple blouse standing in her shop, looking thoughtfully into the distance." ratio="4 / 5" focus="center 20%" sizes="(min-width: 900px) 32vw, 92vw" class="idea__photo" />
+        <p class="lead" data-reveal>In an increasingly crowded digital world, being visible is only the beginning. Your business needs a strategy, a compelling message and the right systems to turn attention into opportunity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 WHAT WE DO -->
+  <section class="section svc-sec" id="services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>What we do</p><p class="label">02</p></div>
+        <h2 class="h2 shead__title" id="svc-title" data-split>More than marketing.<br /><span class="dim">A better way to grow.</span></h2>
+        <p class="body shead__aside" data-reveal>Four disciplines that work as one. Start with the one you need now; the others are there when the business is ready.</p>
+      </header>
+
+      <div class="svc" data-svc>
+        {services.map((s, i) => (
+          <div class:list={['svc__item', i === 0 && 'is-active']} data-svc-item>
+            <h3 class="svc__h">
+              <button class="svc__head" type="button" id={`svc-h-${s.slug}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-p-${s.slug}`} data-svc-head>
+                <span class="svc__num">{s.num}</span>
+                <span class="svc__name">{s.name}</span>
+                {s.developing && <span class="tag svc__tag">Developing</span>}
+                <span class="svc__plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="svc__detail" id={`svc-p-${s.slug}`} role="region" aria-labelledby={`svc-h-${s.slug}`}>
+              <div class="svc__detail-in">
+                <div class="svc__visual"><ServiceVisual slug={s.slug} /></div>
+                <div class="svc__copy">
+                  <p class="svc__headline">{s.headline.map((l) => <span>{l} </span>)}</p>
+                  <p class="body">{s.description}</p>
+                  <ul class="chips svc__chips">
+                    {s.capabilities.slice(0, 6).map((c) => <li class="chip">{c.name}</li>)}
+                    <li class="chip chip--more">+{s.capabilities.length - 6} more</li>
+                  </ul>
+                  <a class="link" href={`/services/${s.slug}/`} data-track="cta_click" data-track-label={`home_service_${s.slug}`}>Explore {s.name} <Arrow /></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SELECTED WORK -->
+  <section class="work" id="work" data-work aria-labelledby="work-title">
+    <div class="work__pin" data-work-pin>
+      <div class="wrap work__head">
+        <div class="shead__meta"><p class="label"><i></i>Selected work</p><p class="label">03</p></div>
+        <div class="work__head-row">
+          <h2 class="h2" id="work-title" data-split>Ideas in motion.<br /><span class="dim">Strategy in action.</span></h2>
+          <p class="body work__note" data-reveal>Census Bold is newly launched. What you see here is our own studio work and clearly labelled concept studies. Client projects will join them as they are delivered.</p>
+        </div>
+      </div>
+      <div class="work__scroller" data-work-scroller tabindex="0" role="region" aria-label="Selected work, scroll horizontally">
+        <ul class="work__track" data-work-track>
+          {projects.map((p, i) => (
+            <li class:list={['wcard', `wcard--${p.kind}`]}>
+              <a href={`/work/${p.slug}/`} class="wcard__a" data-track="portfolio_click" data-track-label={p.slug} data-hover-video>
+                <div class:list={['wcard__media', p.coverFit === 'contain' && 'wcard__media--contain']}>
+                  <Image src={p.cover} alt={p.coverAlt} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 44vw, 82vw" loading="lazy" />
+                  {p.video && <video data-lazy data-src={p.video.preview} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}
+                  <span class:list={['tag', p.kind === 'studio' && 'tag--solid', 'wcard__tag']}>{p.kindLabel}</span>
+                </div>
+                <div class="wcard__body">
+                  <p class="label"><span class="wcard__idx">0{i + 1}</span> {p.category}</p>
+                  <p class="wcard__title">{p.title}</p>
+                  <p class="wcard__sum">{p.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+          <li class="wcard wcard--end">
+            <a href="/work/" class="wcard__end" data-track="cta_click" data-track-label="home_all_work">
+              <span class="h3d">See all<br />work</span>
+              <span class="wcard__end-arrow"><Arrow dir="e" /></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="wrap work__bar" aria-hidden="true"><span class="work__progress"><i data-work-progress></i></span><span class="label">Drag or scroll</span></div>
+    </div>
+  </section>
+
+  <!-- 05 WHY CENSUS BOLD -->
+  <section class="section section--paper why" id="why" aria-labelledby="why-title">
+    <div class="wrap why__grid">
+      <div class="why__side">
+        <div class="shead__meta"><p class="label"><i></i>Why Census Bold</p><p class="label">04</p></div>
+        <h2 class="h2 why__title" id="why-title" data-split>Creativity with purpose.<br /><span class="why__accent">Strategy with direction.</span></h2>
+        <p class="body" data-reveal>Five principles shape how we think, what we make and how we judge whether it worked.</p>
+      </div>
+      <ol class="why__list">
+        {principles.map((p, i) => (
+          <li class="why__item" data-reveal>
+            <span class="why__n">0{i + 1}</span>
+            <div>
+              <h3 class="why__t">{p.t}</h3>
+              <p class="why__d">{p.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 APPROACH -->
+  <section class="section approach" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>The approach</p><p class="label">05</p></div>
+        <h2 class="h2 shead__title" id="approach-title" data-split>From business challenge<br /><span class="dim">to business growth.</span></h2>
+        <p class="body shead__aside" data-reveal>One connected method. Each stage feeds the next, and the last one leads back to the first.</p>
+      </header>
+
+      <Photo src={teamPhoto} alt="Four colleagues in a working session around a dark table covered with printed layouts; one woman in a purple blazer is leading the discussion." ratio="21 / 9" sizes="(min-width: 1760px) 1640px, 92vw" class="approach__photo" />
+
+      <div class="flow" data-flow>
+        <div class="flow__rail" aria-hidden="true"><i data-flow-line></i></div>
+        <ol class="flow__list">
+          {approach.map((a, i) => (
+            <li class="flow__step" data-flow-step>
+              <span class="flow__node" aria-hidden="true"></span>
+              <p class="label flow__n">Stage 0{i + 1}</p>
+              <h3 class="h3d flow__t">{a.t}</h3>
+              <p class="flow__d">{a.d}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="flow__loop label" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5" /></svg>Then again, with what we learned</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 INDUSTRIES -->
+  <section class="section industries" id="industries" aria-labelledby="ind-title">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>Who we can work with</p><p class="label">06</p></div>
+        <h2 class="h2 shead__title" id="ind-title" data-split>Built for businesses<br /><span class="dim">ready to move forward.</span></h2>
+        <p class="body shead__aside" data-reveal>Our approach suits organisations of different sizes and sectors. These are the kinds of businesses we are set up to support.</p>
+      </header>
+    </div>
+    <div class="marquee" data-marquee>
+      <ul class="marquee__row">
+        {industries.slice(0, 6).map((n) => <li>{n}</li>)}
+        {industries.slice(0, 6).map((n) => <li aria-hidden="true">{n}</li>)}
+      </ul>
+      <ul class="marquee__row marquee__row--rev">
+        {industries.slice(6).map((n) => <li>{n}</li>)}
+        {industries.slice(6).map((n) => <li aria-hidden="true">{n}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 INSIGHTS -->
+  <section class="section insights" id="insights" aria-labelledby="ins-title">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>Insights</p><p class="label">07</p></div>
+        <h2 class="h2 shead__title" id="ins-title" data-split>Think better.<br /><span class="dim">Market better.</span></h2>
+        <p class="shead__aside" data-reveal><a class="link" href="/insights/">All insights <Arrow /></a></p>
+      </header>
+      <ul class="ins__grid">
+        {articles.map((a, i) => <li data-reveal data-delay={String(i * 0.08)}><ArticleCard article={a} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/home';
+  </script>
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--header-h) + 2rem); overflow: hidden; isolation: isolate; }
+  .hero__stage { position: absolute; inset: 0; z-index: -1; }
+  .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+  .hero__fallback { position: absolute; inset: 0; display: grid; align-items: center; justify-items: end; transition: opacity 0.8s ease; }
+  .hero__fallback :global(.hero__fallback-art) { width: min(78vw, 62rem); height: auto; margin-right: -14vw; transform: perspective(1200px) rotateY(-22deg); }
+  .hero.is-webgl .hero__canvas { opacity: 1; }
+  .hero.is-webgl .hero__fallback { opacity: 0; }
+  .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 8, 8, 0.8) 0%, rgba(8, 8, 8, 0.25) 44%, transparent 56%), linear-gradient(0deg, var(--black) 0%, transparent 26%); }
+
+  .hero__in { position: relative; padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+  .hero__kicker { margin-bottom: clamp(1.2rem, 2.4vw, 2.2rem); color: var(--text-mute); }
+  /* Sized from both width and height so two lines, the intro and the buttons
+     always fit in the first screen on desktop. */
+  /* The headline keeps to the left half so the 3D form has the right half to itself. */
+  .hero__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(3.4rem, min(7vw, 17svh), 9.4rem); line-height: 0.86; letter-spacing: 0.004em; }
+  .hero__line { display: block; will-change: transform; }
+  @media (min-width: 821px) { .hero__line > span { display: block; white-space: nowrap; } }
+  .hero__line--2 { color: var(--white); }
+  /* The headline stays white: it crosses the purple form, which carries the accent. */
+  .hero__title em { font-style: normal; }
+  .hero__foot { display: grid; gap: 1.75rem; margin-top: clamp(1.75rem, 3.4vw, 3.5rem); }
+  .hero__sub { max-width: 40ch; color: rgba(255, 255, 255, 0.82); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (min-width: 900px) { .hero__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+
+  .hero__meta { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  .hero__scroll { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--white); padding-block: 0.5rem; }
+  .hero__scroll i { position: relative; display: block; width: 1px; height: 2.2rem; background: var(--line-strong); overflow: hidden; }
+  .hero__scroll i::after { content: ''; position: absolute; inset: 0; background: var(--purple-tint); animation: scroll-cue 2s var(--ease-in-out) infinite; }
+  @keyframes scroll-cue { 0% { transform: translateY(-100%); } 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+  .hero__meta-r { display: none; }
+  @media (min-width: 700px) { .hero__meta-r { display: block; } }
+
+  @media (max-width: 820px) {
+    .hero__shade { background: linear-gradient(0deg, var(--black) 12%, rgba(8, 8, 8, 0.86) 52%, rgba(8, 8, 8, 0.5) 76%, transparent 100%); }
+    .hero__fallback { align-items: start; justify-items: center; padding-top: 16svh; }
+    .hero__fallback :global(.hero__fallback-art) { width: 118vw; max-width: none; margin-right: -30vw; }
+    /* two lines on a phone, with room kept above the text for the 3D form */
+    .hero__title { font-size: clamp(2.5rem, 13vw, 9rem); }
+    .hero { padding-top: calc(var(--header-h) + min(24svh, 12rem)); }
+  }
+
+  /* ---------- idea ---------- */
+  .idea__title { margin-top: clamp(2.5rem, 6vw, 6rem); max-width: 16ch; }
+  .idea__turn { color: var(--purple); display: block; margin-top: 0.18em; }
+  .idea__row { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 6vw, 6rem); }
+  @media (min-width: 900px) {
+    .idea__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; align-items: end; }
+    .idea__row :global(.idea__photo) { grid-column: 1 / span 4; }
+    .idea__row .lead { grid-column: 8 / -1; padding-bottom: 0.5rem; }
+  }
+  .approach :global(.approach__photo) { margin-bottom: clamp(3rem, 6vw, 6rem); }
+  @media (max-width: 700px) { .approach :global(.approach__photo) { aspect-ratio: 4 / 3 !important; } }
+
+  /* ---------- services ---------- */
+  .svc { border-top: 1px solid var(--line); }
+  .svc__item { border-bottom: 1px solid var(--line); }
+  .svc__h { margin: 0; }
+  .svc__head { width: 100%; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.75rem; padding-block: clamp(1.1rem, 2.2vw, 1.9rem); text-align: left; color: var(--text-dim); transition: color 0.4s; }
+  .svc__num { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; color: var(--purple-tint); }
+  .svc__name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.7rem, 7.5vw, 5.4rem); line-height: 0.95; transition: transform 0.6s var(--ease-out); }
+  .svc__tag { display: none; }
+  .svc__plus { position: relative; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 50%; flex: none; transition: background-color 0.3s, border-color 0.3s, transform 0.5s var(--ease-out); }
+  .svc__plus::before, .svc__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.8rem; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform 0.4s var(--ease-out); }
+  .svc__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc__item.is-active .svc__head { color: var(--white); }
+  .svc__item.is-active .svc__plus { background: var(--purple); border-color: var(--purple); color: var(--white); }
+  .svc__item.is-active .svc__plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+  .svc__detail { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.7s var(--ease-in-out), visibility 0s 0.7s; }
+  .svc__item.is-active .svc__detail { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.7s var(--ease-in-out), visibility 0s; }
+  .svc__detail-in { overflow: hidden; min-height: 0; }
+  .svc__visual { padding: 0.5rem 0 1.5rem; max-width: 30rem; margin-inline: auto; }
+  .svc__copy { display: grid; gap: 1.25rem; justify-items: start; padding-bottom: 2rem; }
+  .svc__headline { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1; color: var(--white); }
+  .chip--more { border-style: dashed; color: var(--text-dim); }
+
+  @media (min-width: 1000px) {
+    .svc { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(2rem, 5vw, 6rem); border-top: 0; }
+    .svc__item { display: contents; }
+    .svc__h { grid-column: 1; border-bottom: 1px solid var(--line); }
+    .svc__item:first-child .svc__h { border-top: 1px solid var(--line); }
+    .svc__head { grid-template-columns: 3rem minmax(0, 1fr) auto; }
+    .svc__name { font-size: clamp(2.4rem, 4.1vw, 5.4rem); white-space: nowrap; }
+    .svc__plus { display: none; }
+    .svc__tag { display: inline-flex; opacity: 0.7; }
+    .svc__head:hover .svc__name, .svc__item.is-active .svc__name { transform: translateX(0.9rem); }
+    .svc__detail { grid-column: 2; grid-row: 1 / -1; display: block; opacity: 0; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+    .svc__item.is-active .svc__detail { opacity: 1; transition: opacity 0.6s ease 0.1s, visibility 0s; }
+    .svc__detail-in { overflow: visible; display: grid; gap: 1.5rem; }
+    /* The panel has a fixed height. The diagram is positioned to fill it and
+       scales to fit (SVG "meet"), so it can never spill onto the copy below. */
+    .svc__visual { max-width: none; margin: 0; height: clamp(18rem, 46vh, 30rem); border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface) 0%, var(--ink) 100%); padding: clamp(1.25rem, 2vw, 2rem); overflow: hidden; }
+    .svc__visual :global(.sv) { position: relative; width: 100%; height: 100%; container-type: size; display: grid; place-items: center; }
+    .svc__visual :global(.sv__svg) { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; overflow: hidden; }
+    .svc__visual :global(.sv__studio) { width: min(100%, 34rem, calc((100cqh - 6.5rem) * 16 / 9)); }
+    .svc__copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 2rem; padding-bottom: 0; }
+    .svc__headline { grid-row: 1 / span 3; }
+    .svc__headline span { display: block; }
+  }
+
+  /* ---------- work ---------- */
+  .work { border-top: 1px solid var(--line); padding-block: var(--section) calc(var(--section) * 0.7); overflow: hidden; }
+  .work__head-row { display: grid; gap: 1.5rem; margin-top: clamp(1.5rem, 3vw, 3rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  @media (min-width: 900px) { .work__head-row { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; } }
+  .work__note { font-size: var(--fs-small); }
+  .work__scroller { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .work__scroller::-webkit-scrollbar { display: none; }
+  .work__track { display: flex; gap: clamp(1rem, 2vw, 2rem); padding-inline: var(--gutter); width: max-content; }
+  .wcard { flex: none; width: min(82vw, 46rem); scroll-snap-align: center; }
+  .wcard__a { display: grid; gap: 1.1rem; }
+  .wcard__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
+  .wcard__media :global(img), .wcard__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out), opacity 0.5s; }
+  .wcard__media video { opacity: 0; background: #fff; }
+  .wcard__a.is-playing video { opacity: 1; }
+  .wcard__media--contain { background: #0b0b0b; }
+  .wcard__media--contain :global(img) { object-fit: contain; padding: 4%; }
+  .wcard__a:hover .wcard__media :global(img) { transform: scale(1.04); }
+  .wcard__tag { position: absolute; top: 0.9rem; left: 0.9rem; background: rgba(8, 8, 8, 0.7); backdrop-filter: blur(6px); }
+  .wcard__tag.tag--solid { background: var(--purple); }
+  .wcard__idx { color: var(--purple-tint); margin-right: 0.6em; }
+  .wcard__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.7rem, 3vw, 2.9rem); line-height: 1; margin-top: 0.5rem; }
+  .wcard__sum { color: var(--text-mute); max-width: 48ch; margin-top: 0.6rem; font-size: var(--fs-small); }
+  .wcard--end { width: min(60vw, 22rem); }
+  .wcard__end { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 16 / 10; height: auto; padding: clamp(1.2rem, 2vw, 2rem); border: 1px solid var(--line-strong); transition: background-color 0.5s, border-color 0.5s; }
+  .wcard--end { align-self: flex-start; }
+  .wcard__end:hover { background: var(--purple); border-color: var(--purple); }
+  .wcard__end-arrow :global(svg) { width: 2.4rem; height: 2.4rem; }
+  .work__bar { display: flex; align-items: center; gap: 1.5rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .work__progress { flex: 1; height: 1px; background: var(--line); position: relative; }
+  .work__progress i { position: absolute; inset: -0.5px 0; background: var(--purple); transform-origin: left; transform: scaleX(0.1); height: 2px; }
+  @media (min-width: 1000px) {
+    :global(html.motion) .work { padding-block: 0; }
+    :global(html.motion) .work__pin { height: 100vh; min-height: 40rem; display: flex; flex-direction: column; justify-content: center; padding-top: var(--header-h); }
+    :global(html.motion) .work__scroller { overflow: visible; scroll-snap-type: none; }
+    :global(html.motion) .wcard { width: min(44vw, 46rem); }
+    :global(html.motion) .wcard--end { width: 20rem; }
+    :global(html.motion) .wcard__media { aspect-ratio: auto; height: clamp(14rem, 40vh, 26rem); }
+    :global(html.motion) .wcard__end { aspect-ratio: auto; height: clamp(14rem, 40vh, 26rem); }
+    :global(html.motion) .work__head-row { margin-bottom: clamp(1.25rem, 3vh, 2.5rem); margin-top: clamp(1rem, 2vh, 2rem); }
+    :global(html.motion) .work .h2 { font-size: clamp(2.5rem, min(5.4vw, 9vh), 6rem); }
+    :global(html.motion) .wcard__sum { display: none; }
+  }
+
+  /* ---------- why ---------- */
+  .why__grid { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+  .why__title { margin-block: clamp(1.5rem, 3vw, 3rem) 1.5rem; }
+  .why__accent { color: var(--purple); }
+  .why__list { border-top: 1px solid var(--line); counter-reset: none; }
+  .why__item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding-block: clamp(1.5rem, 3vw, 2.6rem); border-bottom: 1px solid var(--line); }
+  .why__n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; color: var(--purple-tint); padding-top: 0.5rem; }
+  .why__t { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4.2vw, 4.2rem); line-height: 0.95; }
+  .why__d { margin-top: 0.8rem; color: var(--text-mute); max-width: 46ch; }
+  @media (min-width: 1000px) {
+    .why__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+    .why__side { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .why__title { font-size: clamp(2.5rem, 4.9vw, 5.6rem); }
+  }
+
+  /* ---------- approach ---------- */
+  .flow { position: relative; }
+  .flow__rail { position: absolute; left: 0.5rem; top: 0.5rem; bottom: 3.5rem; width: 1px; background: var(--line); }
+  .flow__rail i { position: absolute; inset: 0; background: var(--purple); transform-origin: top; transform: scaleY(0); }
+  :global(html:not(.motion)) .flow__rail i { transform: none; }
+  .flow__list { display: grid; gap: clamp(2rem, 5vw, 3rem); }
+  .flow__step { position: relative; padding-left: 2.75rem; }
+  .flow__node { position: absolute; left: 0; top: 0.1rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--black); border: 1px solid var(--line-strong); transition: background-color 0.5s, border-color 0.5s, box-shadow 0.5s; }
+  .flow__step.is-on .flow__node, :global(html:not(.motion)) .flow__node { background: var(--purple); border-color: var(--purple); box-shadow: 0 0 0 6px rgba(144, 84, 168, 0.18); }
+  .flow__t { margin-block: 0.7rem 0.8rem; font-size: clamp(2rem, 3.4vw, 3.4rem); transition: color 0.5s; }
+  :global(html.motion) .flow__step:not(.is-on) .flow__t { color: var(--text-dim); }
+  .flow__d { color: var(--text-mute); max-width: 34ch; }
+  .flow__loop { display: flex; align-items: center; gap: 0.7rem; margin-top: 2.5rem; padding-left: 2.75rem; color: var(--purple-tint); }
+  .flow__loop svg { width: 1.1rem; height: 1.1rem; flex: none; }
+  @media (min-width: 1000px) {
+    .flow__rail { left: 0; right: 0; top: 0.5rem; bottom: auto; width: auto; height: 1px; }
+    .flow__rail i { transform-origin: left; transform: scaleX(0); }
+    .flow__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+    .flow__step { padding-left: 0; padding-top: 3.25rem; }
+    .flow__node { top: 0; }
+    .flow__loop { padding-left: 0; justify-content: flex-end; margin-top: 3.5rem; }
+  }
+
+  /* ---------- industries ---------- */
+  .industries { overflow: hidden; border-top: 1px solid var(--line); }
+  .marquee { display: grid; gap: clamp(0.5rem, 1.2vw, 1rem); }
+  .marquee__row { display: flex; width: max-content; gap: clamp(1.5rem, 3vw, 3.5rem); padding-right: clamp(1.5rem, 3vw, 3.5rem); animation: marquee 46s linear infinite; }
+  .marquee__row--rev { animation-direction: reverse; animation-duration: 54s; }
+  .marquee:hover .marquee__row { animation-play-state: paused; }
+  .marquee__row li { display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 3.5rem); font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.6rem, 7.4vw, 7.5rem); line-height: 1.05; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55); transition: color 0.4s, -webkit-text-stroke-color 0.4s; }
+  .marquee__row li:hover { color: var(--white); -webkit-text-stroke-color: var(--white); }
+  .marquee__row li::after { content: ''; width: 0.22em; height: 0.22em; background: var(--purple); flex: none; -webkit-text-stroke: 0; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__row { animation: none; flex-wrap: wrap; width: auto; padding-inline: var(--gutter); row-gap: 0.25rem; }
+    .marquee__row li[aria-hidden] { display: none; }
+    .marquee__row li { font-size: clamp(1.8rem, 5vw, 4rem); white-space: normal; }
+  }
+
+  /* ---------- insights ---------- */
+  .insights { border-top: 1px solid var(--line); }
+  .ins__grid { display: grid; gap: clamp(2rem, 3vw, 2.5rem); }
+  @media (min-width: 800px) { .ins__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projects } from '../../data/work';
+import { site } from '../../config/site';
+
+const studio = projects.filter((p) => p.kind === 'studio');
+const concepts = projects.filter((p) => p.kind === 'concept');
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Selected work', url: `${site.url}/work/`,
+  hasPart: studio.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${site.url}/work/${p.slug}/`, genre: p.category })),
+}];
+---
+<Base title="Selected Work: Motion, Campaigns and Concept Studies" description="Selected creative work from Census Bold, including motion graphics and brand campaigns, alongside clearly labelled concept studies showing how we approach growth challenges." schema={schema}>
+  <section class="phead">
+    <div class="wrap">
+      <div class="phead__meta"><p class="label"><i></i>Selected work</p><p class="label">{String(studio.length).padStart(2, '0')} studio projects / {String(concepts.length).padStart(2, '0')} concept studies</p></div>
+      <div class="phead__row">
+        <h1 class="display phead__title" data-split="chars" data-split-now data-split-delay="0.3">Ideas in motion.<br /><span class="accent">Strategy in action.</span></h1>
+        <p class="lead phead__lead" data-reveal data-delay="0.7">Census Bold is newly launched. This page shows our own studio work, and concept studies that are labelled as such. Client projects will appear here as they are delivered.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="shead__meta wk__meta"><h2 class="label"><i></i>Studio projects</h2><p class="label">Made by Census Bold</p></div>
+      <ul class="wk">
+        {studio.map((p, i) => (
+          <li class="wk__item" data-reveal>
+            <a href={`/work/${p.slug}/`} class="wk__a" data-track="portfolio_click" data-track-label={p.slug} data-hover-video>
+              <div class:list={['wk__media', p.coverFit === 'contain' && 'wk__media--contain']}>
+                <Image src={p.cover} alt={p.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 900px) 60vw, 92vw" loading={i === 0 ? 'eager' : 'lazy'} />
+                {p.video && <video data-lazy data-src={p.video.preview} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}
+              </div>
+              <div class="wk__body">
+                <p class="label"><span class="label--accent">0{i + 1}</span> / {p.category} / {p.year}</p>
+                <h3 class="h2 wk__title">{p.title}</h3>
+                <p class="body">{p.summary}</p>
+                <ul class="chips">{p.contribution.map((c) => <li class="chip">{c}</li>)}</ul>
+                <span class="link">View project <Arrow /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <header class="shead shead--split">
+        <div class="shead__meta"><p class="label"><i></i>Concept studies</p><p class="label">Illustrative, not client work</p></div>
+        <h2 class="h2 shead__title" data-split>How we would<br /><span class="dim">approach it.</span></h2>
+        <p class="body shead__aside" data-reveal>These studies show our thinking applied to common business situations. They are illustrations of approach. They describe no real client and claim no results.</p>
+      </header>
+      <ul class="cs">
+        {concepts.map((p, i) => (
+          <li data-reveal data-delay={String(i * 0.08)}>
+            <a href={`/work/${p.slug}/`} class="cs__a" data-track="portfolio_click" data-track-label={p.slug}>
+              <div class="cs__media">
+                <Image src={p.cover} alt={p.coverAlt} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 92vw" loading="lazy" />
+                <span class="tag cs__tag">Concept study</span>
+              </div>
+              <p class="label cs__cat">{p.category}</p>
+              <h3 class="cs__title">{p.title}</h3>
+              <p class="cs__sum">{p.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wk__meta { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .wk { display: grid; gap: clamp(4rem, 8vw, 8rem); }
+  .wk__a { display: grid; gap: clamp(1.5rem, 3vw, 3rem); }
+  .wk__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
+  .wk__media :global(img), .wk__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out), opacity 0.5s; }
+  .wk__media video { opacity: 0; background: #fff; }
+  .wk__a.is-playing video { opacity: 1; }
+  .wk__media--contain { background: #0b0b0b; }
+  .wk__media--contain :global(img) { object-fit: contain; padding: 4%; }
+  .wk__a:hover .wk__media :global(img) { transform: scale(1.03); }
+  .wk__body { display: grid; gap: 1.25rem; justify-items: start; align-content: center; }
+  .wk__title { font-size: clamp(2.4rem, 4.6vw, 5rem); transition: color 0.3s; }
+  .wk__a:hover .wk__title { color: var(--purple-tint); }
+  @media (min-width: 900px) {
+    .wk__a { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .wk__item:nth-child(even) .wk__a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+    .wk__item:nth-child(even) .wk__media { order: 2; }
+  }
+
+  .cs { display: grid; gap: clamp(2.5rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem); }
+  .cs__a { display: block; }
+  .cs__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); margin-bottom: 1.25rem; }
+  .cs__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .cs__a:hover .cs__media :global(img) { transform: scale(1.04); }
+  .cs__tag { position: absolute; top: 0.9rem; left: 0.9rem; background: rgba(8, 8, 8, 0.7); backdrop-filter: blur(6px); }
+  .cs__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 2.6vw, 2.6rem); line-height: 1; margin-block: 0.6rem 0.7rem; }
+  .cs__sum { color: var(--text-mute); font-size: var(--fs-small); max-width: 44ch; }
+  @media (min-width: 900px) { .cs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
