@@ -49,7 +49,8 @@ async function links() {
       title: /<title>[^<]{10,}<\/title>/, description: /<meta name="description" content="[^"]{45,}"/,
       canonical: /<link rel="canonical" href="https:\/\/censusbold\.co\.zw\//, 'og:image': /property="og:image"/, h1: /<h1[\s>]/, lang: /<html lang="en"/,
     };
-    for (const [k, re] of Object.entries(need)) if (!re.test(html)) problems.push(`${page}: missing ${k}`);
+    const noindex = /<meta name="robots" content="noindex"/.test(html);
+    for (const [k, re] of Object.entries(need)) if (!re.test(html) && !(noindex && k === 'canonical')) problems.push(`${page}: missing ${k}`);
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${page}: invalid JSON-LD`); } }
     if (/\[PLACEHOLDER|Lorem ipsum|TODO:/.test(html)) problems.push(`${page}: placeholder text`);
     for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) problems.push(`${page}: img without alt`);

@@ -169,7 +169,14 @@ function initSplits() {
     const delay = parseFloat(el.dataset.splitDelay || '0');
     let played = false;
 
+    // SplitText labels the element with aria-label, which is only valid on
+    // headings and other named roles. Plain text (p, span) is left unlabelled;
+    // a character split inside a labelled heading is hidden from assistive tech.
+    const heading = /^H[1-6]$/.test(el.tagName);
+    const aria = heading ? 'auto' : mode === 'chars' ? 'hidden' : 'none';
+
     SplitText.create(el, {
+      aria,
       type: mode === 'chars' ? 'lines,words,chars' : 'lines,words',
       mask: 'lines',
       linesClass: 'split-line',
