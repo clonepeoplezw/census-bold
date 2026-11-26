@@ -8,6 +8,7 @@ import flyerLight from '../assets/work/flyer-light.webp';
 import doorway from '../assets/gen/concept-doorway.png';
 import sequence from '../assets/gen/concept-sequence.png';
 import steps from '../assets/gen/concept-steps.png';
+import beacon from '../assets/gen/concept-beacon.png';
 
 export interface Project {
   slug: string;
@@ -68,9 +69,8 @@ export const projects: Project[] = [
     summary:
       'A launch campaign for social built on one direct question: if people can\'t find you, can they buy from you?',
     contribution: ['Campaign idea', 'Copywriting', 'Art direction', 'Graphic design'],
-    cover: flyerDark,
-    coverAlt: 'Census Bold campaign artwork on black. Headline: If people can\'t find you, can they buy from you?',
-    coverFit: 'contain',
+    cover: beacon,
+    coverAlt: 'Abstract illustration: a field of dark pillars with a single one lit in purple.',
     gallery: [
       { src: flyerDark, alt: 'Dark version of the campaign artwork with the headline in white condensed type and a purple concentric graphic.', fit: 'contain' },
       { src: flyerLight, alt: 'Light version of the campaign artwork with the headline in dark ink on an off-white background.', fit: 'contain' },
