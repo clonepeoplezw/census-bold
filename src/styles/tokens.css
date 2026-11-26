@@ -38,7 +38,7 @@
 
   /* space */
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section: clamp(5.5rem, 13vw, 13rem);
+  --section: clamp(4.5rem, 8.5vw, 8.5rem);
   --maxw: 110rem;
   --header-h: 4.75rem;
 

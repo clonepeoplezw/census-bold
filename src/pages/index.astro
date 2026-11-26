@@ -84,12 +84,15 @@ const schema = [{
   <section class="idea section" id="idea" aria-labelledby="idea-title">
     <div class="wrap">
       <div class="shead__meta"><p class="label"><i></i>The shift</p><p class="label">01</p></div>
+      <div class="idea__grid">
+        <div class="idea__text">
       <h2 class="idea__title h1" id="idea-title" data-idea>
         Your business isn't just competing for attention. <span class="idea__turn">It's competing for relevance.</span>
       </h2>
-      <div class="idea__row">
+        <p class="lead idea__lead" data-reveal>In an increasingly crowded digital world, being visible is only the beginning. Your business needs a strategy, a compelling message and the right systems to turn attention into opportunity.</p>
+          <p class="idea__more" data-reveal data-delay="0.1"><a class="link" href="#services">See what we do <Arrow dir="down" /></a></p>
+        </div>
         <Photo src={ownerPhoto} alt="A business owner in a charcoal blazer and purple blouse standing in her shop, looking thoughtfully into the distance." ratio="4 / 5" focus="center 20%" sizes="(min-width: 900px) 32vw, 92vw" class="idea__photo" />
-        <p class="lead" data-reveal>In an increasingly crowded digital world, being visible is only the beginning. Your business needs a strategy, a compelling message and the right systems to turn attention into opportunity.</p>
       </div>
     </div>
   </section>
@@ -109,7 +112,7 @@ const schema = [{
             <h3 class="svc__h">
               <button class="svc__head" type="button" id={`svc-h-${s.slug}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-p-${s.slug}`} data-svc-head>
                 <span class="svc__num">{s.num}</span>
-                <span class="svc__name">{s.name}</span>
+                <span class="svc__label"><span class="svc__name">{s.name}</span><span class="svc__beat">{s.beat}</span></span>
                 {s.developing && <span class="tag svc__tag">Developing</span>}
                 <span class="svc__plus" aria-hidden="true"></span>
               </button>
@@ -310,13 +313,18 @@ const schema = [{
   }
 
   /* ---------- idea ---------- */
-  .idea__title { margin-top: clamp(2.5rem, 6vw, 6rem); max-width: 16ch; }
+  .idea__title { max-width: 16ch; }
   .idea__turn { color: var(--purple); display: block; margin-top: 0.18em; }
-  .idea__row { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 6vw, 6rem); }
+  /* Statement and paragraph on the left, photograph filling the right, so the
+     section reads as one composed block with no empty half. */
+  .idea__grid { display: grid; gap: 2rem; margin-top: clamp(2rem, 4vw, 4rem); }
+  .idea__lead { margin-top: clamp(1.5rem, 3vw, 2.5rem); max-width: 46ch; }
+  .idea__more { margin-top: 1.25rem; }
   @media (min-width: 900px) {
-    .idea__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; align-items: end; }
-    .idea__row :global(.idea__photo) { grid-column: 1 / span 4; }
-    .idea__row .lead { grid-column: 8 / -1; padding-bottom: 0.5rem; }
+    .idea__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
+    .idea__text { grid-column: 1 / span 8; align-self: end; }
+    .idea__grid :global(.idea__photo) { grid-column: 9 / -1; aspect-ratio: auto !important; height: 100%; min-height: 28rem; }
+    .idea__title { font-size: clamp(3rem, 6.6vw, 8rem); }
   }
   .approach :global(.approach__photo) { margin-bottom: clamp(3rem, 6vw, 6rem); }
   @media (max-width: 700px) { .approach :global(.approach__photo) { aspect-ratio: 4 / 3 !important; } }
@@ -328,6 +336,8 @@ const schema = [{
   .svc__head { width: 100%; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.75rem; padding-block: clamp(1.1rem, 2.2vw, 1.9rem); text-align: left; color: var(--text-dim); transition: color 0.4s; }
   .svc__num { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; color: var(--purple-tint); }
   .svc__name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.7rem, 7.5vw, 5.4rem); line-height: 0.95; transition: transform 0.6s var(--ease-out); }
+  .svc__label { display: grid; gap: 0.7rem; min-width: 0; }
+  .svc__beat { display: none; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); transition: color 0.4s, transform 0.6s var(--ease-out); }
   .svc__tag { display: none; }
   .svc__plus { position: relative; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 50%; flex: none; transition: background-color 0.3s, border-color 0.3s, transform 0.5s var(--ease-out); }
   .svc__plus::before, .svc__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.8rem; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform 0.4s var(--ease-out); }
@@ -345,9 +355,14 @@ const schema = [{
   .chip--more { border-style: dashed; color: var(--text-dim); }
 
   @media (min-width: 1000px) {
-    .svc { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(2rem, 5vw, 6rem); border-top: 0; }
+    /* The four names share the full height of the panel beside them, so the
+       left column never ends in an empty block. */
+    .svc { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); grid-template-rows: repeat(4, 1fr); column-gap: clamp(2rem, 5vw, 6rem); border-top: 0; }
     .svc__item { display: contents; }
-    .svc__h { grid-column: 1; border-bottom: 1px solid var(--line); }
+    .svc__h { grid-column: 1; border-bottom: 1px solid var(--line); display: flex; }
+    .svc__head { height: 100%; }
+    .svc__beat { display: block; }
+    .svc__head:hover .svc__beat, .svc__item.is-active .svc__beat { transform: translateX(0.9rem); color: var(--purple-tint); }
     .svc__item:first-child .svc__h { border-top: 1px solid var(--line); }
     .svc__head { grid-template-columns: 3rem minmax(0, 1fr) auto; }
     .svc__name { font-size: clamp(2.4rem, 4.1vw, 5.4rem); white-space: nowrap; }

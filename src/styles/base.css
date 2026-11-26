@@ -124,7 +124,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .prose-link:hover { color: var(--purple-tint); }
 
 /* ---------- section header pattern ---------- */
-.shead { display: grid; gap: clamp(1.5rem, 3vw, 3rem); margin-bottom: clamp(3rem, 7vw, 7rem); }
+.shead { display: grid; gap: clamp(1.5rem, 3vw, 3rem); margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem); }
 .shead__meta { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) {
   .shead--split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; align-items: end; }
